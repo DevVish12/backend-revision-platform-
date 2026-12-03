@@ -4,7 +4,7 @@ A professional, LeetCode-style revision platform for getting a **backend develop
 
 - **44 topics**, easy to advanced — JavaScript, TypeScript, Node.js, Express, Java, Spring Boot, SQL, MongoDB, Redis, auth & security, queues, WebSockets, microservices, testing, Docker, CI/CD, system design and interview prep.
 - **14-day plan: 3 Dec – 16 Dec 2026.** Each day is 4–5 hours: Morning Theory (1 hr), Afternoon Coding (2 hrs), Evening Interview Questions (1 hr), Night Revision (1 hr).
-- Every topic expands to: a simple explanation in easy words, a real-life example, a small code snippet, 2–3 interview questions, and 1 practice task — plus a checkbox.
+- Every topic expands to: a detailed step-by-step guide, a simple explanation in easy words, a real-life example, a small code snippet, a Short Trick, a Build with this section (real large-product use + mini product feature), 2–3 interview questions, 1 practice task, and 20+ practice problems with real links — plus a checkbox.
 
 ## How to use
 
