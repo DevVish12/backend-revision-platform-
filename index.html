@@ -1,0 +1,1638 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Backend Revision Platform — 14 Days, 44 Topics</title>
+<meta name="description" content="Backend-only revision platform: 14 days, 44 topics, Java + TypeScript + Node.js. Job by 31 Dec 2026.">
+<style>
+:root{--bg:#F8F7F4;--card:#fff;--ink:#0A1C30;--muted:#5b6b7c;--orange:#F59E0B;--orange2:#FF5A1F;--line:#e7e2d9;--green:#16A34A;--red:#DC2626}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+a{color:#b45309}
+header{background:var(--ink);color:#fff;padding:28px 20px 22px}
+.header-inner{max-width:1180px;margin:0 auto}
+header h1{font-size:30px;letter-spacing:-.5px}
+header h1 span{color:var(--orange)}
+header p.sub{color:#c7d2de;margin-top:6px}
+.countdown{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+.cd{background:#12294a;border:1px solid #24405f;border-radius:10px;padding:8px 14px;text-align:center;min-width:78px}
+.cd b{display:block;font-size:22px;color:var(--orange)}
+.cd span{font-size:11px;color:#9fb0c3;text-transform:uppercase;letter-spacing:.5px}
+.layout{max-width:1180px;margin:0 auto;display:flex;gap:24px;padding:22px 20px 60px;align-items:flex-start}
+aside{position:sticky;top:16px;width:230px;flex-shrink:0}
+.search{width:100%;padding:11px 14px;border:1px solid var(--line);border-radius:10px;font-size:15px;background:#fff;margin-bottom:12px}
+.progress-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:12px}
+.progress-top{display:flex;justify-content:space-between;align-items:baseline}
+.progress-top b{font-size:22px}
+.bar{height:10px;background:#eee9df;border-radius:99px;overflow:hidden;margin:10px 0 6px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--orange),var(--orange2));width:0%;transition:width .3s}
+.progress-card small{color:var(--muted)}
+.reset-btn{margin-top:10px;width:100%;padding:8px;border:1px solid var(--line);background:#fff;border-radius:8px;cursor:pointer;color:var(--muted)}
+.reset-btn:hover{border-color:var(--red);color:var(--red)}
+.day-nav{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px}
+.day-nav h3{font-size:12px;text-transform:uppercase;letter-spacing:1px;color:var(--muted);padding:6px 8px}
+.day-nav a{display:flex;justify-content:space-between;text-decoration:none;color:var(--ink);padding:8px 10px;border-radius:8px;font-size:14px}
+.day-nav a:hover{background:#FFF7E6}
+.day-nav a .d{font-weight:700;color:#b45309}
+main{flex:1;min-width:0}
+.intro{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-bottom:20px}
+.intro h2{font-size:19px;margin-bottom:6px}
+.intro p{color:var(--muted);font-size:15px}
+.intro .rules{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.pill{background:#FFF7E6;border:1px solid #f5d9a0;color:#92400e;border-radius:99px;padding:5px 12px;font-size:13px}
+.day{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:22px;scroll-margin-top:16px}
+.day-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap}
+.day-label{font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#b45309}
+.day h2{font-size:21px;margin:2px 0}
+.day-focus{color:var(--muted);font-size:14px}
+.day-progress span{background:#EAF7EE;color:#166534;border:1px solid #bbe6c8;font-size:13px;font-weight:700;padding:6px 12px;border-radius:99px;white-space:nowrap}
+.schedule{background:#F8F7F4;border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:16px 0}
+.schedule h3{font-size:14px;margin-bottom:10px}
+.sched-row{display:grid;grid-template-columns:170px 60px 1fr;gap:10px;padding:7px 0;border-top:1px solid var(--line);font-size:14px}
+.sched-row:first-of-type{border-top:0}
+.sched-name{font-weight:700}
+.sched-hrs{color:#b45309;font-weight:700}
+.sched-desc{color:var(--muted)}
+.topic{border:1px solid var(--line);border-radius:12px;margin-bottom:10px;overflow:hidden;background:#fff}
+.topic-head{display:flex;align-items:center;gap:4px;padding:4px 6px}
+.check-wrap{display:flex;align-items:center;padding:8px;cursor:pointer}
+.topic-check{width:20px;height:20px;accent-color:var(--green);cursor:pointer}
+.topic-toggle{flex:1;display:flex;align-items:center;gap:10px;background:none;border:0;cursor:pointer;text-align:left;padding:10px 8px;font-size:15px;color:var(--ink);font-family:inherit}
+.topic-num{background:var(--ink);color:#fff;font-size:12px;font-weight:700;border-radius:8px;padding:3px 8px;flex-shrink:0}
+.topic-title{flex:1;font-weight:600}
+.topic.done .topic-title{text-decoration:line-through;color:var(--muted)}
+.tag{font-size:11px;font-weight:700;padding:3px 9px;border-radius:99px;text-transform:uppercase;letter-spacing:.5px;flex-shrink:0}
+.tag.easy{background:#EAF7EE;color:#166534}
+.tag.medium{background:#FEF3C7;color:#92400e}
+.tag.hard{background:#FDE8E8;color:#991b1b}
+.chev{color:var(--muted);transition:transform .2s;flex-shrink:0}
+.topic.open .chev{transform:rotate(180deg)}
+.topic-body{padding:2px 20px 18px 52px;border-top:1px solid var(--line)}
+.topic-body h4{font-size:13px;text-transform:uppercase;letter-spacing:.6px;color:#b45309;margin:14px 0 4px}
+.topic-body p,.topic-body li{font-size:15px;color:#24344a}
+.topic-body ol{padding-left:20px}
+.topic-body li{margin:3px 0}
+.example{background:#FFF7E6;border-left:4px solid var(--orange);padding:10px 12px;border-radius:0 8px 8px 0}
+.task{background:#EAF7EE;border-left:4px solid var(--green);padding:10px 12px;border-radius:0 8px 8px 0}
+pre{background:#0A1C30;color:#e8eef5;border-radius:10px;padding:14px;overflow-x:auto;font-size:13.5px;line-height:1.55;margin-top:6px}
+pre code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.no-results{display:none;background:#fff;border:1px solid var(--line);border-radius:12px;padding:24px;text-align:center;color:var(--muted)}
+footer{max-width:1180px;margin:0 auto;padding:0 20px 40px;color:var(--muted);font-size:13px;text-align:center}
+@media(max-width:820px){
+  .layout{flex-direction:column}
+  aside{position:static;width:100%}
+  .day-nav{display:grid;grid-template-columns:1fr 1fr;gap:2px}
+  header h1{font-size:24px}
+  .sched-row{grid-template-columns:110px 55px 1fr}
+  .topic-body{padding-left:16px;padding-right:14px}
+}
+@media(max-width:430px){
+  .day-nav{grid-template-columns:1fr}
+  .sched-row{grid-template-columns:1fr;gap:2px}
+  .sched-hrs{font-size:13px}
+  .cd{min-width:64px;padding:6px 8px}
+  .cd b{font-size:18px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="header-inner">
+    <h1>Backend Revision <span>Platform</span></h1>
+    <p class="sub">Backend only &middot; 14 days &middot; 44 topics &middot; Java + TypeScript + Node.js &middot; Job by 31 Dec 2026</p>
+    <div class="countdown" aria-label="Countdown to 31 December 2026">
+      <div class="cd"><b id="cd-d">0</b><span>Days</span></div>
+      <div class="cd"><b id="cd-h">00</b><span>Hours</span></div>
+      <div class="cd"><b id="cd-m">00</b><span>Minutes</span></div>
+      <div class="cd"><b id="cd-s">00</b><span>Seconds</span></div>
+      <div class="cd"><b>31 Dec</b><span>2026 target</span></div>
+    </div>
+  </div>
+</header>
+<div class="layout">
+  <aside>
+    <input id="search" class="search" type="search" placeholder="Search a topic — try JWT, Redis, Docker..." aria-label="Search topics">
+    <div class="progress-card">
+      <div class="progress-top"><b id="pct">0%</b><span id="count">0 / 44 topics done</span></div>
+      <div class="bar"><i id="bar"></i></div>
+      <small>Tick a topic when you can explain it out loud + finish its practice task. Progress is saved in your browser.</small>
+      <button class="reset-btn" id="reset">Reset progress</button>
+    </div>
+    <nav class="day-nav" aria-label="14 day plan">
+      <h3>14-day plan</h3>
+      <a href="#day-1"><span>Day 1 — JS Foundation</span><span class="d">3 Dec 2026</span></a><a href="#day-2"><span>Day 2 — JS Advanced</span><span class="d">4 Dec 2026</span></a><a href="#day-3"><span>Day 3 — TypeScript</span><span class="d">5 Dec 2026</span></a><a href="#day-4"><span>Day 4 — Node.js Core</span><span class="d">6 Dec 2026</span></a><a href="#day-5"><span>Day 5 — Express &amp; APIs</span><span class="d">7 Dec 2026</span></a><a href="#day-6"><span>Day 6 — Java Core</span><span class="d">8 Dec 2026</span></a><a href="#day-7"><span>Day 7 — Spring Boot</span><span class="d">9 Dec 2026</span></a><a href="#day-8"><span>Day 8 — Databases SQL</span><span class="d">10 Dec 2026</span></a><a href="#day-9"><span>Day 9 — NoSQL &amp; Data Modelling</span><span class="d">11 Dec 2026</span></a><a href="#day-10"><span>Day 10 — Auth &amp; Security</span><span class="d">12 Dec 2026</span></a><a href="#day-11"><span>Day 11 — Advanced Backend</span><span class="d">13 Dec 2026</span></a><a href="#day-12"><span>Day 12 — Testing &amp; Performance</span><span class="d">14 Dec 2026</span></a><a href="#day-13"><span>Day 13 — DevOps &amp; Deployment</span><span class="d">15 Dec 2026</span></a><a href="#day-14"><span>Day 14 — System Design &amp; Interview</span><span class="d">16 Dec 2026</span></a>
+    </nav>
+  </aside>
+  <main>
+    <div class="intro">
+      <h2>How to use this platform</h2>
+      <p>Backend only — no frontend section, no AI section yet. Start at Day 1 and do not skip ahead. Each day is 14–15 hours: morning theory, afternoon coding, evening interview questions, night revision. Click any topic to open its simple explanation, real-life example, code, interview questions and practice task.</p>
+      <div class="rules">
+        <span class="pill">Rule 1: type every code snippet yourself</span>
+        <span class="pill">Rule 2: answer interview questions out loud</span>
+        <span class="pill">Rule 3: tick only when the practice task is done</span>
+      </div>
+    </div>
+    <div class="no-results" id="no-results">No topic matches your search. Try "JWT", "Redis", "Docker" or "SQL".</div>
+    
+  <section class="day" id="day-1" data-day="1">
+    <div class="day-head">
+      <div><span class="day-label">Day 1 &middot; 3 Dec 2026</span>
+      <h2>JS Foundation</h2>
+      <p class="day-focus">JavaScript core — the language every backend runs on.</p></div>
+      <div class="day-progress"><span id="day-1-count">0/3 done</span></div>
+    </div>
+    <div class="schedule"><h3>Today's schedule — 14-15 hours</h3><div class="sched-row"><span class="sched-name">Morning Theory</span><span class="sched-hrs">4 hrs</span><span class="sched-desc">Read the topic, understand the idea + real-life example.</span></div><div class="sched-row"><span class="sched-name">Afternoon Coding</span><span class="sched-hrs">5 hrs</span><span class="sched-desc">Type every code snippet yourself, then do the practice task.</span></div><div class="sched-row"><span class="sched-name">Evening Interview Qs</span><span class="sched-hrs">3 hrs</span><span class="sched-desc">Answer all interview questions out loud, without looking.</span></div><div class="sched-row"><span class="sched-name">Night Revision</span><span class="sched-hrs">2-3 hrs</span><span class="sched-desc">Re-do the day's checkboxes, write your own notes, plan tomorrow.</span></div></div>
+    <div class="topics">
+    <article class="topic" data-title="variables, data types &amp; operators" data-day="1" id="topic-1">
+      <div class="topic-head">
+        <label class="check-wrap"><input type="checkbox" class="topic-check" data-id="1" aria-label="Mark topic 1 complete"><span class="checkmark"></span></label>
+        <button class="topic-toggle" aria-expanded="false">
+          <span class="topic-num">1</span>
+          <span class="topic-title">Variables, Data Types &amp; Operators</span>
+          <span class="tag easy">Easy</span>
+          <span class="chev">&#9662;</span>
+        </button>
+      </div>
+      <div class="topic-body" hidden>
+        <h4>Simple explanation</h4><p>A variable is a named box that stores a value. JavaScript has numbers, strings, booleans, null, undefined, objects and symbols. Operators (+, -, ===, &amp;&amp;) let you calculate and compare values.</p>
+        <h4>Real-life example</h4><p class="example">Almari (cupboard): each shelf has a label (variable name) and holds one thing (value). Changing the thing on the shelf does not change the label.</p>
+        <h4>Code — JavaScript</h4>
+        <pre><code>let age = 25;            // can change
+const PI = 3.14;         // cannot change
+let name = &quot;Vishal&quot;;
+let isReady = true;
+console.log(typeof age); // &quot;number&quot;
+console.log(10 % 3);     // 1</code></pre>
+        <h4>Interview questions</h4><ol><li>What is the difference between let, const and var?</li><li>What is the difference between == and ===?</li><li>Name all primitive data types in JavaScript.</li></ol>
+        <h4>Practice task</h4><p class="task">Declare 5 variables of different types, print each value with its typeof, and try reassigning a const to see the error.</p>
+      </div>
+    </article>
+    <article class="topic" data-title="functions, scope &amp; closures" data-day="1" id="topic-2">
+      <div class="topic-head">
+        <label class="check-wrap"><input type="checkbox" class="topic-check" data-id="2" aria-label="Mark topic 2 complete"><span class="checkmark"></span></label>
+        <button class="topic-toggle" aria-expanded="false">
+          <span class="topic-num">2</span>
+          <span class="topic-title">Functions, Scope &amp; Closures</span>
+          <span class="tag easy">Easy</span>
+          <span class="chev">&#9662;</span>
+        </button>
+      </div>
+      <div class="topic-body" hidden>
+        <h4>Simple explanation</h4><p>A function is a reusable block of code that takes input and returns output. Scope decides where a variable can be seen. A closure is a function that remembers variables from where it was created, even after that place has finished.</p>
+        <h4>Real-life example</h4><p class="example">Restaurant kitchen: the recipe (function) is written once, the cook uses it for every order. A closure is like a lunchbox that keeps the food packed inside it wherever it goes.</p>
+        <h4>Code — JavaScript</h4>
+        <pre><code>function add(a, b) { return a + b; }
+const multiply = (a, b) =&gt; a * b;
+
+function counter() {
+  let count = 0;                 // remembered by closure
+  return () =&gt; ++count;
+}
+const c = counter();
+console.log(c(), c()); // 1 2</code></pre>
+        <h4>Interview questions</h4><ol><li>What is a closure? Give a real use case.</li><li>What is the difference between function declarations and arrow functions?</li><li>Explain global, function and block scope.</li></ol>
+        <h4>Practice task</h4><p class="task">Write a function createBank(balance) that returns deposit/withdraw functions sharing one private balance using a closure.</p>
+      </div>
+    </article>
+    <article class="topic" data-title="arrays, objects &amp; destructuring" data-day="1" id="topic-3">
+      <div class="topic-head">
+        <label class="check-wrap"><input type="checkbox" class="topic-check" data-id="3" aria-label="Mark topic 3 complete"><span class="checkmark"></span></label>
+        <button class="topic-toggle" aria-expanded="false">
+          <span class="topic-num">3</span>
+          <span class="topic-title">Arrays, Objects &amp; Destructuring</span>
+          <span class="tag easy">Easy</span>
+          <span class="chev">&#9662;</span>
+        </button>
+      </div>
+      <div class="topic-body" hidden>
+        <h4>Simple explanation</h4><p>Arrays store ordered lists, objects store labelled key-value pairs. Map, filter and reduce transform arrays without manual loops. Destructuring pulls values out of arrays and objects in one clean line.</p>
+        <h4>Real-life example</h4><p class="example">Library: an array is a shelf of books in order; an object is one book&#x27;s details card (title, author, pages). Destructuring is taking just the title and author off the card.</p>
+        <h4>Code — JavaScript</h4>
+        <pre><code>const nums = [1, 2, 3, 4];
+const doubled = nums.map(n =&gt; n * 2);      // [2,4,6,8]
+const evens = nums.filter(n =&gt; n % 2 === 0);
+const user = { name: &quot;Vishal&quot;, age: 25 };
+const { name, age } = user;   // destructuring
+const all = [...nums, 5];     // spread</code></pre>
+        <h4>Interview questions</h4><ol><li>What is the difference between map and forEach?</li><li>How does filter differ from find?</li><li>What does destructuring do and why use it?</li></ol>
+        <h4>Practice task</h4><p class="task">From an array of 5 student objects, use filter + map to get names of students with marks above 80.</p>
+      </div>
+    </article></div>
+  </section>
+  <section class="day" id="day-2" data-day="2">
+    <div class="day-head">
+      <div><span class="day-label">Day 2 &middot; 4 Dec 2026</span>
+      <h2>JS Advanced</h2>
+      <p class="day-focus">Async code, modern syntax and clean error handling.</p></div>
+      <div class="day-progress"><span id="day-2-count">0/3 done</span></div>
+    </div>
+    <div class="schedule"><h3>Today's schedule — 14-15 hours</h3><div class="sched-row"><span class="sched-name">Morning Theory</span><span class="sched-hrs">4 hrs</span><span class="sched-desc">Read the topic, understand the idea + real-life example.</span></div><div class="sched-row"><span class="sched-name">Afternoon Coding</span><span class="sched-hrs">5 hrs</span><span class="sched-desc">Type every code snippet yourself, then do the practice task.</span></div><div class="sched-row"><span class="sched-name">Evening Interview Qs</span><span class="sched-hrs">3 hrs</span><span class="sched-desc">Answer all interview questions out loud, without looking.</span></div><div class="sched-row"><span class="sched-name">Night Revision</span><span class="sched-hrs">2-3 hrs</span><span class="sched-desc">Re-do the day's checkboxes, write your own notes, plan tomorrow.</span></div></div>
+    <div class="topics">
+    <article class="topic" data-title="promises, async/await &amp; event loop" data-day="2" id="topic-4">
+      <div class="topic-head">
+        <label class="check-wrap"><input type="checkbox" class="topic-check" data-id="4" aria-label="Mark topic 4 complete"><span class="checkmark"></span></label>
+        <button class="topic-toggle" aria-expanded="false">
+          <span class="topic-num">4</span>
+          <span class="topic-title">Promises, Async/Await &amp; Event Loop</span>
+          <span class="tag medium">Medium</span>
+          <span class="chev">&#9662;</span>
+        </button>
+      </div>
+      <div class="topic-body" hidden>
+        <h4>Simple explanation</h4><p>JavaScript runs one thing at a time, so slow work (API calls, files) is done in the background with promises. async/await lets you write that waiting code as if it were normal step-by-step code. The event loop is the manager that checks when background work is done and runs the next step.</p>
+        <h4>Real-life example</h4><p class="example">Restaurant order: you order food (promise), the waiter does not stand at your table — he serves others, and brings your food when the kitchen finishes. async/await is sitting and waiting for your own plate.</p>
+        <h4>Code — JavaScript</h4>
+        <pre><code>function getUser() {
+  return fetch(&quot;/api/user&quot;).then(r =&gt; r.json());
+}
+// same thing, cleaner:
+async function load() {
+  try {
+    const user = await getUser();
+    console.log(user.name);
+  } catch (err) { console.error(err); }
+}
+load();</code></pre>
+        <h4>Interview questions</h4><ol><li>What is the event loop?</li><li>What is the difference between a promise and a callback?</li><li>What happens if you forget await?</li></ol>
+        <h4>Practice task</h4><p class="task">Write an async function that fetches data from 3 URLs one after another, then rewrite it to fetch all 3 in parallel with Promise.all.</p>
+      </div>
+    </article>
+    <article class="topic" data-title="es6+ - spread, modules, classes" data-day="2" id="topic-5">
+      <div class="topic-head">
+        <label class="check-wrap"><input type="checkbox" class="topic-check" data-id="5" aria-label="Mark topic 5 complete"><span class="checkmark"></span></label>
+        <button class="topic-toggle" aria-expanded="false">
+          <span class="topic-num">5</span>
+          <span class="topic-title">ES6+ - Spread, Modules, Classes</span>
+          <span class="tag medium">Medium</span>
+          <span class="chev">&#9662;</span>
+        </button>
+      </div>
+      <div class="topic-body" hidden>
+        <h4>Simple explanation</h4><p>Modern JavaScript added spread/rest to copy and merge data, modules (import/export) to split code into files, and classes as a clean way to write objects with shared behaviour. Template literals make strings with variables easy.</p>
+        <h4>Real-life example</h4><p class="example">Phonebook: spread copies a contact list before adding a new contact so the original stays safe. A module is one chapter of a book — imported only where needed.</p>
+        <h4>Code — JavaScript</h4>
+        <pre><code>// math.js
+export function add(a, b) { return a + b; }
+// main.js
+import { add } from &quot;./math.js&quot;;
+
+class User {
+  constructor(name) { this.name = name; }
+  greet() { return `Hello, ${this.name}`; }
+}
+const u = new User(&quot;Vishal&quot;);
+console.log(u.greet());</code></pre>
+        <h4>Interview questions</h4><ol><li>What is the difference between import and require?</li><li>What does the spread operator do?</li><li>How is a class different from a plain object?</li></ol>
+        <h4>Practice task</h4><p class="task">Create two modules: one exports a User class, the other imports it, creates 3 users and prints their greetings.</p>
+      </div>
+    </article>
+    <article class="topic" data-title="error handling &amp; debugging" data-day="2" id="topic-6">
+      <div class="topic-head">
+        <label class="check-wrap"><input type="checkbox" class="topic-check" data-id="6" aria-label="Mark topic 6 complete"><span class="checkmark"></span></label>
+        <button class="topic-toggle" aria-expanded="false">
+          <span class="topic-num">6</span>
+          <span class="topic-title">Error Handling &amp; Debugging</span>
+          <span class="tag easy">Easy</span>
+          <span class="chev">&#9662;</span>
+        </button>
+      </div>
+      <div class="topic-body" hidden>
+        <h4>Simple explanation</h4><p>Errors are normal — good code expects them. try/catch catches a failure so the app keeps running, and Error objects carry a message and a stack trace showing exactly where it broke. Debugging means reading that trace, adding logs, and testing one small piece at a time.</p>
+        <h4>Real-life example</h4><p class="example">Hospital: try/catch is the emergency ward — when something goes wrong, the patient (app) is treated instead of the whole hospital shutting down.</p>
+        <h4>Code — JavaScript</h4>
+        <pre><code>try {
+  const data = JSON.parse(&quot;{bad json&quot;);
+} catch (err) {
+  console.error(&quot;Parse failed:&quot;, err.message);
+} finally {
+  console.log(&quot;Cleanup runs always&quot;);
+}
+// throw your own error:
+function divide(a, b) {
+  if (b === 0) throw new Error(&quot;Cannot divide by zero&quot;);
+  return a / b;
+}</code></pre>
+        <h4>Interview questions</h4><ol><li>What is the difference between throw and return?</li><li>What does the finally block do?</li><li>How do you debug a crash in production?</li></ol>
+        <h4>Practice task</h4><p class="task">Write a function safeParse(jsonString) that returns the parsed object or null (never crashes) and logs the error message.</p>
+      </div>
+    </article></div>
+  </section>
+  <section class="day" id="day-3" data-day="3">
+    <div class="day-head">
+      <div><span class="day-label">Day 3 &middot; 5 Dec 2026</span>
+      <h2>TypeScript</h2>
+      <p class="day-focus">Types, generics and strict Node projects.</p></div>
+      <div class="day-progress"><span id="day-3-count">0/3 done</span></div>
+    </div>
+    <div class="schedule"><h3>Today's schedule — 14-15 hours</h3><div class="sched-row"><span class="sched-name">Morning Theory</span><span class="sched-hrs">4 hrs</span><span class="sched-desc">Read the topic, understand the idea + real-life example.</span></div><div class="sched-row"><span class="sched-name">Afternoon Coding</span><span class="sched-hrs">5 hrs</span><span class="sched-desc">Type every code snippet yourself, then do the practice task.</span></div><div class="sched-row"><span class="sched-name">Evening Interview Qs</span><span class="sched-hrs">3 hrs</span><span class="sched-desc">Answer all interview questions out loud, without looking.</span></div><div class="sched-row"><span class="sched-name">Night Revision</span><span class="sched-hrs">2-3 hrs</span><span class="sched-desc">Re-do the day's checkboxes, write your own notes, plan tomorrow.</span></div></div>
+    <div class="topics">
+    <article class="topic" data-title="typescript basics - types &amp; interfaces" data-day="3" id="topic-7">
+      <div class="topic-head">
+        <label class="check-wrap"><input type="checkbox" class="topic-check" data-id="7" aria-label="Mark topic 7 complete"><span class="checkmark"></span></label>
+        <button class="topic-toggle" aria-expanded="false">
+          <span class="topic-num">7</span>
+          <span class="topic-title">TypeScript Basics - Types &amp; Interfaces</span>
+          <span class="tag easy">Easy</span>
+          <span class="chev">&#9662;</span>
+        </button>
+      </div>
+      <div class="topic-body" hidden>
+        <h4>Simple explanation</h4><p>TypeScript is JavaScript with types written down. You declare what type each variable, parameter and return value is, so mistakes are caught while typing instead of after the app crashes. An interface describes the shape of an object — which fields it must have.</p>
+        <h4>Real-life example</h4><p class="example">Form filling: a type is the label on each box — &#x27;age must be a number&#x27;. If you write text in the age box, the form stops you at once instead of failing later.</p>
+        <h4>Code — TypeScript</h4>
+        <pre><code>let age: number = 25;
+let username: string = &quot;Vishal&quot;;
+let active: boolean = true;
+
+interface User {
+  id: number;
+  name: string;
+  email?: string;   // optional field
+}
+function greet(u: User): string {
+  return `Hello ${u.name}`;
+}</code></pre>
+        <h4>Interview questions</h4><ol><li>What is the difference between interface and type?</li><li>What does the ? mean in an interface?</li><li>Why use TypeScript instead of plain JavaScript?</li></ol>
+        <h4>Practice task</h4><p class="task">Define an interface Product (id, name, price, inStock) and a function that takes a Product and returns its price with 18% GST added.</p>
+      </div>
+    </article>
+    <article class="topic" data-title="generics, utility types &amp; enums" data-day="3" id="topic-8">
+      <div class="topic-head">
+        <label class="check-wrap"><input type="checkbox" class="topic-check" data-id="8" aria-label="Mark topic 8 complete"><span class="checkmark"></span></label>
+        <button class="topic-toggle" aria-expanded="false">
+          <span class="topic-num">8</span>
+          <span class="topic-title">Generics, Utility Types &amp; Enums</span>
+          <span class="tag medium">Medium</span>
+          <span class="chev">&#9662;</span>
+        </button>
+      </div>
+      <div class="topic-body" hidden>
+        <h4>Simple explanation</h4><p>Generics let you write one function that works with many types while staying type-safe — the type is filled in when you use it. Utility types (Partial, Pick, Omit, Readonly) build new types from old ones. Enums give names to a fixed set of values like roles or order status.</p>
+        <h4>Real-life example</h4><p class="example">Gullak (piggy bank): a generic box can hold coins, notes or anything — but once you put coins in, only coins fit. An enum is a fixed menu — only the dishes listed can be ordered.</p>
+        <h4>Code — TypeScript</h4>
+        <pre><code>function first&lt;T&gt;(arr: T[]): T { return arr[0]; }
+first&lt;number&gt;([1, 2, 3]);   // 1
+first&lt;string&gt;([&quot;a&quot;, &quot;b&quot;]);  // &quot;a&quot;
+
+interface User { id: number; name: string; email: string; }
+type UserUpdate = Partial&lt;User&gt;;   // all fields optional
+type PublicUser = Pick&lt;User, &quot;id&quot; | &quot;name&quot;&gt;;
+
+enum Role { ADMIN = &quot;admin&quot;, USER = &quot;user&quot; }</code></pre>
+        <h4>Interview questions</h4><ol><li>What problem do generics solve?</li><li>When would you use Partial?</li><li>Enum vs union of string literals — which and why?</li></ol>
+        <h4>Practice task</h4><p class="task">Write a generic function wrap&lt;T&gt;(value: T) that returns { value, createdAt: Date }, and use it with a string and a number.</p>
+      </div>
+    </article>
+    <article class="topic" data-title="typescript with node - tsconfig, strict mode" data-day="3" id="topic-9">
+      <div class="topic-head">
+        <label class="check-wrap"><input type="checkbox" class="topic-check" data-id="9" aria-label="Mark topic 9 complete"><span class="checkmark"></span></label>
+        <button class="topic-toggle" aria-expanded="false">
+          <span class="topic-num">9</span>
+          <span class="topic-title">TypeScript with Node - tsconfig, strict mode</span>
+          <span class="tag medium">Medium</span>
+          <span class="chev">&#9662;</span>
+        </button>
+      </div>
+      <div class="topic-body" hidden>
+        <h4>Simple explanation</h4><p>In a Node project, tsconfig.json is the rulebook for the TypeScript compiler: which files to include, how strict the checks are, and where compiled JavaScript goes. Strict mode turns on the strongest checks (no implicit any, strict null checks) so whole classes of bugs disappear before running.</p>
+        <h4>Real-life example</h4><p class="example">Building a house: tsconfig is the blueprint and strict mode is the strict site inspector who checks every wall before you move in.</p>
+        <h4>Code — TypeScript</h4>
+        <pre><code>// tsconfig.json
+{
+  &quot;compilerOptions&quot;: {
+    &quot;target&quot;: &quot;ES2022&quot;,
+    &quot;module&quot;: &quot;commonjs&quot;,
+    &quot;outDir&quot;: &quot;dist&quot;,
+    &quot;rootDir&quot;: &quot;src&quot;,
+    &quot;strict&quot;: true,
+    &quot;esModuleInterop&quot;: true
+  },
+  &quot;include&quot;: [&quot;src&quot;]
+}
+// strict mode catches this:
+function greet(name: string | null) {
+  // name.toUpperCase(); // ERROR: possibly null
+  return name ? name.toUpperCase() : &quot;Guest&quot;;
+}</code></pre>
+        <h4>Interview questions</h4><ol><li>What does strict mode enable?</li><li>What is the difference between target and module in tsconfig?</li><li>What is outDir and rootDir?</li></ol>
+        <h4>Practice task</h4><p class="task">Create a tiny Node + TypeScript project: tsconfig with strict true, one src/index.ts file, compile with tsc and run the output from dist.</p>
+      </div>
+    </article></div>
+  </section>
+  <section class="day" id="day-4" data-day="4">
+    <div class="day-head">
+      <div><span class="day-label">Day 4 &middot; 6 Dec 2026</span>
+      <h2>Node.js Core</h2>
+      <p class="day-focus">Runtime, files, streams and events.</p></div>
+      <div class="day-progress"><span id="day-4-count">0/3 done</span></div>
+    </div>
+    <div class="schedule"><h3>Today's schedule — 14-15 hours</h3><div class="sched-row"><span class="sched-name">Morning Theory</span><span class="sched-hrs">4 hrs</span><span class="sched-desc">Read the topic, understand the idea + real-life example.</span></div><div class="sched-row"><span class="sched-name">Afternoon Coding</span><span class="sched-hrs">5 hrs</span><span class="sched-desc">Type every code snippet yourself, then do the practice task.</span></div><div class="sched-row"><span class="sched-name">Evening Interview Qs</span><span class="sched-hrs">3 hrs</span><span class="sched-desc">Answer all interview questions out loud, without looking.</span></div><div class="sched-row"><span class="sched-name">Night Revision</span><span class="sched-hrs">2-3 hrs</span><span class="sched-desc">Re-do the day's checkboxes, write your own notes, plan tomorrow.</span></div></div>
+    <div class="topics">
+    <article class="topic" data-title="node.js runtime, modules &amp; npm" data-day="4" id="topic-10">
+      <div class="topic-head">
+        <label class="check-wrap"><input type="checkbox" class="topic-check" data-id="10" aria-label="Mark topic 10 complete"><span class="checkmark"></span></label>
+        <button class="topic-toggle" aria-expanded="false">
+          <span class="topic-num">10</span>
+          <span class="topic-title">Node.js Runtime, Modules &amp; npm</span>
+          <span class="tag easy">Easy</span>
+          <span class="chev">&#9662;</span>
+        </button>
+      </div>
+      <div class="topic-body" hidden>
+        <h4>Simple explanation</h4><p>Node.js runs JavaScript outside the browser, on the server, using Google&#x27;s V8 engine. It is single-threaded but non-blocking: it starts slow work and moves on instead of waiting. Modules (require/import) split code into files, and npm is the huge library of ready-made packages you install with one command.</p>
+        <h4>Real-life example</h4><p class="example">One waiter serving 100 tables: he takes every order quickly, passes them to the kitchen, and serves food as it gets ready — he never stands still waiting at one table. That is non-blocking.</p>
+        <h4>Code — JavaScript</h4>
+        <pre><code>// CommonJS module
+const fs = require(&quot;fs&quot;);
+module.exports = { read: (p) =&gt; fs.readFileSync(p, &quot;utf8&quot;) };
+
+// install a package:
+// npm install express
+// npm run start   -&gt; runs the &quot;start&quot; script in package.json
+console.log(process.version);
+console.log(__dirname);</code></pre>
+        <h4>Interview questions</h4><ol><li>Why is Node.js single-threaded but still fast?</li><li>What is npm and what is package.json?</li><li>CommonJS vs ES modules — what is the difference?</li></ol>
+        <h4>Practice task</h4><p class="task">Initialise a project with npm init -y, install express, and write a server file that prints Node&#x27;s version on startup.</p>
+      </div>
+    </article>
+    <article class="topic" data-title="file system, streams &amp; buffers" data-day="4" id="topic-11">
+      <div class="topic-head">
+        <label class="check-wrap"><input type="checkbox" class="topic-check" data-id="11" aria-label="Mark topic 11 complete"><span class="checkmark"></span></label>
+        <button class="topic-toggle" aria-expanded="false">
+          <span class="topic-num">11</span>
+          <span class="topic-title">File System, Streams &amp; Buffers</span>
+          <span class="tag medium">Medium</span>
+          <span class="chev">&#9662;</span>
+        </button>
+      </div>
+      <div class="topic-body" hidden>
+        <h4>Simple explanation</h4><p>The fs module reads and writes files. A buffer is a chunk of raw binary data in memory. A stream moves data piece by piece instead of loading a whole file at once — essential for big files and video, because loading everything would eat all memory.</p>
+        <h4>Real-life example</h4><p class="example">Water tank vs water pipe: reading a whole file is filling a tank first; a stream is a pipe — water flows through in small amounts, and you use it as it comes.</p>
+        <h4>Code — JavaScript</h4>
+        <pre><code>const fs = require(&quot;fs&quot;);
+// small file, all at once:
+const text = fs.readFileSync(&quot;notes.txt&quot;, &quot;utf8&quot;);
+
+// big file, as a stream (low memory):
+const stream = fs.createReadStream(&quot;big.mp4&quot;);
+stream.on(&quot;data&quot;, chunk =&gt; {
+  console.log(&quot;got chunk of&quot;, chunk.length, &quot;bytes&quot;);
+});
+stream.on(&quot;end&quot;, () =&gt; console.log(&quot;done&quot;));
+
+const buf = Buffer.from(&quot;hello&quot;);
+console.log(buf.toString(&quot;base64&quot;));</code></pre>
+        <h4>Interview questions</h4><ol><li>When should you use streams instead of readFile?</li><li>What is a buffer?</li><li>What is the difference between readFile and readFileSync?</li></ol>
+        <h4>Practice task</h4><p class="task">Copy a large file using createReadStream + createWriteStream (pipe) and log how many chunks were transferred.</p>
+      </div>
+    </article>
+    <article class="topic" data-title="eventemitter &amp; child processes" data-day="4" id="topic-12">
+      <div class="topic-head">
+        <label class="check-wrap"><input type="checkbox" class="topic-check" data-id="12" aria-label="Mark topic 12 complete"><span class="checkmark"></span></label>
+        <button class="topic-toggle" aria-expanded="false">
+          <span class="topic-num">12</span>
+          <span class="topic-title">EventEmitter &amp; Child Processes</span>
+          <span class="tag medium">Medium</span>
+          <span class="chev">&#9662;</span>
+        </button>
+      </div>
+      <div class="topic-body" hidden>
+        <h4>Simple explanation</h4><p>EventEmitter is Node&#x27;s built-in publish-subscribe system: one part of code emits a named event, other parts listen and react. Child processes let Node run other programs (like a Python script or a shell command) in a separate process, so heavy work does not block the main server.</p>
+        <h4>Real-life example</h4><p class="example">School bell: the bell (emit) rings once, and every classroom (listener) reacts in its own way. A child process is sending a student to another room to do a heavy task while class continues.</p>
+        <h4>Code — JavaScript</h4>
+        <pre><code>const { EventEmitter } = require(&quot;events&quot;);
+const bus = new EventEmitter();
+bus.on(&quot;order&quot;, (id) =&gt; console.log(&quot;New order:&quot;, id));
+bus.emit(&quot;order&quot;, 101);   // New order: 101
+
+const { exec } = require(&quot;child_process&quot;);
+exec(&quot;ls -la&quot;, (err, out) =&gt; {
+  if (err) return console.error(err);
+  console.log(out);
+});</code></pre>
+        <h4>Interview questions</h4><ol><li>What is the observer pattern in Node?</li><li>When would you use a child process?</li><li>What is the difference between exec and spawn?</li></ol>
+        <h4>Practice task</h4><p class="task">Build a tiny event logger: emit &#x27;login&#x27;, &#x27;logout&#x27; events and have two listeners — one prints to console, one appends to a file.</p>
+      </div>
+    </article></div>
+  </section>
+  <section class="day" id="day-5" data-day="5">
+    <div class="day-head">
+      <div><span class="day-label">Day 5 &middot; 7 Dec 2026</span>
+      <h2>Express &amp; APIs</h2>
+      <p class="day-focus">Routes, REST design, validation and logging.</p></div>
+      <div class="day-progress"><span id="day-5-count">0/3 done</span></div>
+    </div>
+    <div class="schedule"><h3>Today's schedule — 14-15 hours</h3><div class="sched-row"><span class="sched-name">Morning Theory</span><span class="sched-hrs">4 hrs</span><span class="sched-desc">Read the topic, understand the idea + real-life example.</span></div><div class="sched-row"><span class="sched-name">Afternoon Coding</span><span class="sched-hrs">5 hrs</span><span class="sched-desc">Type every code snippet yourself, then do the practice task.</span></div><div class="sched-row"><span class="sched-name">Evening Interview Qs</span><span class="sched-hrs">3 hrs</span><span class="sched-desc">Answer all interview questions out loud, without looking.</span></div><div class="sched-row"><span class="sched-name">Night Revision</span><span class="sched-hrs">2-3 hrs</span><span class="sched-desc">Re-do the day's checkboxes, write your own notes, plan tomorrow.</span></div></div>
+    <div class="topics">
+    <article class="topic" data-title="express basics - routing &amp; middleware" data-day="5" id="topic-13">
+      <div class="topic-head">
+        <label class="check-wrap"><input type="checkbox" class="topic-check" data-id="13" aria-label="Mark topic 13 complete"><span class="checkmark"></span></label>
+        <button class="topic-toggle" aria-expanded="false">
+          <span class="topic-num">13</span>
+          <span class="topic-title">Express Basics - Routing &amp; Middleware</span>
+          <span class="tag medium">Medium</span>
+          <span class="chev">&#9662;</span>
+        </button>
+      </div>
+      <div class="topic-body" hidden>
+        <h4>Simple explanation</h4><p>Express is the most-used Node web framework. A route maps a URL + method (GET /users) to a function. Middleware is a function that runs before the route — for logging, checking login, or parsing the body — and either passes control onward with next() or stops the request.</p>
+        <h4>Real-life example</h4><p class="example">Airport security: every passenger (request) passes through check-in, security scan and passport control (middleware) before reaching the gate (route handler).</p>
+        <h4>Code — JavaScript</h4>
+        <pre><code>const express = require(&quot;express&quot;);
+const app = express();
+app.use(express.json());   // middleware: parse JSON body
+
+function logger(req, res, next) {
+  console.log(req.method, req.url);
+  next();                  // pass to next step
+}
+app.use(logger);
+
+app.get(&quot;/users&quot;, (req, res) =&gt; res.json([{ id: 1 }]));
+app.listen(3000, () =&gt; console.log(&quot;Server on 3000&quot;));</code></pre>
+        <h4>Interview questions</h4><ol><li>What is middleware and what does next() do?</li><li>How is app.use different from app.get?</li><li>What is the order of middleware execution?</li></ol>
+        <h4>Practice task</h4><p class="task">Build an Express app with a logging middleware, a GET /health route returning {status:&#x27;ok&#x27;}, and a POST /echo route returning the JSON body it received.</p>
+      </div>
+    </article>
+    <article class="topic" data-title="rest api design &amp; status codes" data-day="5" id="topic-14">
+      <div class="topic-head">
+        <label class="check-wrap"><input type="checkbox" class="topic-check" data-id="14" aria-label="Mark topic 14 complete"><span class="checkmark"></span></label>
+        <button class="topic-toggle" aria-expanded="false">
+          <span class="topic-num">14</span>
+          <span class="topic-title">REST API Design &amp; Status Codes</span>
+          <span class="tag medium">Medium</span>
+          <span class="chev">&#9662;</span>
+        </button>
+      </div>
+      <div class="topic-body" hidden>
+        <h4>Simple explanation</h4><p>REST is a set of rules for APIs: resources are nouns (/users, /orders), HTTP methods are verbs (GET read, POST create, PUT replace, PATCH update, DELETE remove). Status codes tell the result: 2xx success, 4xx client mistake, 5xx server mistake. Good APIs are predictable — same shape everywhere.</p>
+        <h4>Real-life example</h4><p class="example">Restaurant menu: the menu lists dishes (resources) and you use fixed words — order (POST), ask for the bill (GET), change the order (PATCH), cancel (DELETE). The waiter always answers in the same way.</p>
+        <h4>Code — JavaScript</h4>
+        <pre><code>// RESTful routes for users:
+// GET    /users        -&gt; list users        (200)
+// GET    /users/5      -&gt; one user          (200 / 404)
+// POST   /users        -&gt; create            (201)
+// PATCH  /users/5      -&gt; update            (200)
+// DELETE /users/5      -&gt; remove            (204)
+app.post(&quot;/users&quot;, (req, res) =&gt; {
+  const user = { id: 99, ...req.body };
+  res.status(201).json(user);
+});</code></pre>
+        <h4>Interview questions</h4><ol><li>What is the difference between PUT and PATCH?</li><li>When do you return 201 vs 200?</li><li>What makes an API RESTful?</li></ol>
+        <h4>Practice task</h4><p class="task">Design REST routes for a simple notes app (create, list, get one, update, delete) and write the status code each route returns.</p>
+      </div>
+    </article>
+    <article class="topic" data-title="validation, error handling &amp; logging" data-day="5" id="topic-15">
+      <div class="topic-head">
+        <label class="check-wrap"><input type="checkbox" class="topic-check" data-id="15" aria-label="Mark topic 15 complete"><span class="checkmark"></span></label>
+        <button class="topic-toggle" aria-expanded="false">
+          <span class="topic-num">15</span>
+          <span class="topic-title">Validation, Error Handling &amp; Logging</span>
+          <span class="tag medium">Medium</span>
+          <span class="chev">&#9662;</span>
+        </button>
+      </div>
+      <div class="topic-body" hidden>
+        <h4>Simple explanation</h4><p>Never trust data from the client. Validation checks the shape of incoming data (is email really an email? is age a number?) and rejects bad input with 400. A central error handler catches every error in one place so the client always gets a clean JSON error. Logging records what happened so you can debug later.</p>
+        <h4>Real-life example</h4><p class="example">Bank counter: the clerk checks your form (validation) before processing, the manager handles any problem the same way every time (error handler), and every transaction is written in the register (logging).</p>
+        <h4>Code — JavaScript</h4>
+        <pre><code>const { z } = require(&quot;zod&quot;);
+const UserSchema = z.object({
+  name: z.string().min(2),
+  email: z.string().email(),
+  age: z.number().int().min(0),
+});
+app.post(&quot;/users&quot;, (req, res, next) =&gt; {
+  const result = UserSchema.safeParse(req.body);
+  if (!result.success)
+    return res.status(400).json({ error: result.error.issues });
+  res.status(201).json(result.data);
+});
+// central error handler (4 args, last):
+app.use((err, req, res, next) =&gt; {
+  console.error(err);
+  res.status(500).json({ error: &quot;Something went wrong&quot; });
+});</code></pre>
+        <h4>Interview questions</h4><ol><li>Why validate on the server if the frontend already validates?</li><li>What is a central error-handling middleware?</li><li>What should you log and what should you never log?</li></ol>
+        <h4>Practice task</h4><p class="task">Add Zod validation to a POST /register route (name, email, password min 8 chars) returning 400 with clear messages on bad input.</p>
+      </div>
+    </article></div>
+  </section>
+  <section class="day" id="day-6" data-day="6">
+    <div class="day-head">
+      <div><span class="day-label">Day 6 &middot; 8 Dec 2026</span>
+      <h2>Java Core</h2>
+      <p class="day-focus">OOP, collections and threads — the Java interview base.</p></div>
+      <div class="day-progress"><span id="day-6-count">0/3 done</span></div>
+    </div>
+    <div class="schedule"><h3>Today's schedule — 14-15 hours</h3><div class="sched-row"><span class="sched-name">Morning Theory</span><span class="sched-hrs">4 hrs</span><span class="sched-desc">Read the topic, understand the idea + real-life example.</span></div><div class="sched-row"><span class="sched-name">Afternoon Coding</span><span class="sched-hrs">5 hrs</span><span class="sched-desc">Type every code snippet yourself, then do the practice task.</span></div><div class="sched-row"><span class="sched-name">Evening Interview Qs</span><span class="sched-hrs">3 hrs</span><span class="sched-desc">Answer all interview questions out loud, without looking.</span></div><div class="sched-row"><span class="sched-name">Night Revision</span><span class="sched-hrs">2-3 hrs</span><span class="sched-desc">Re-do the day's checkboxes, write your own notes, plan tomorrow.</span></div></div>
+    <div class="topics">
+    <article class="topic" data-title="java basics - oop, classes &amp; objects" data-day="6" id="topic-16">
+      <div class="topic-head">
+        <label class="check-wrap"><input type="checkbox" class="topic-check" data-id="16" aria-label="Mark topic 16 complete"><span class="checkmark"></span></label>
+        <button class="topic-toggle" aria-expanded="false">
+          <span class="topic-num">16</span>
+          <span class="topic-title">Java Basics - OOP, Classes &amp; Objects</span>
+          <span class="tag easy">Easy</span>
+          <span class="chev">&#9662;</span>
+        </button>
+      </div>
+      <div class="topic-body" hidden>
+        <h4>Simple explanation</h4><p>Java is a strict, object-oriented language. Everything lives in classes; an object is one real thing made from a class. The four OOP pillars are: encapsulation (hide data, expose methods), inheritance (child reuses parent), polymorphism (same method, different behaviour), abstraction (show only what matters).</p>
+        <h4>Real-life example</h4><p class="example">Car factory: the class is the blueprint, each car built from it is an object. Encapsulation is the locked bonnet — you drive with the steering wheel (methods), you do not touch the engine directly.</p>
+        <h4>Code — Java</h4>
+        <pre><code>class BankAccount {
+  private double balance;              // encapsulation
+  public BankAccount(double balance) { this.balance = balance; }
+  public void deposit(double amt) { balance += amt; }
+  public double getBalance() { return balance; }
+}
+class SavingsAccount extends BankAccount {   // inheritance
+  public SavingsAccount(double b) { super(b); }
+}
+// usage:
+BankAccount acc = new SavingsAccount(1000);
+acc.deposit(500);
+System.out.println(acc.getBalance()); // 1500.0</code></pre>
+        <h4>Interview questions</h4><ol><li>What are the four pillars of OOP?</li><li>What is the difference between a class and an object?</li><li>What is the difference between abstract class and interface?</li></ol>
+        <h4>Practice task</h4><p class="task">Create classes Animal (speak method), Dog and Cat that override speak, and print each sound using polymorphism.</p>
+      </div>
+    </article>
+    <article class="topic" data-title="collections, generics &amp; streams" data-day="6" id="topic-17">
+      <div class="topic-head">
+        <label class="check-wrap"><input type="checkbox" class="topic-check" data-id="17" aria-label="Mark topic 17 complete"><span class="checkmark"></span></label>
+        <button class="topic-toggle" aria-expanded="false">
+          <span class="topic-num">17</span>
+          <span class="topic-title">Collections, Generics &amp; Streams</span>
+          <span class="tag medium">Medium</span>
+          <span class="chev">&#9662;</span>
+        </button>
+      </div>
+      <div class="topic-body" hidden>
+        <h4>Simple explanation</h4><p>Collections are Java&#x27;s ready-made data structures: List keeps order, Set keeps unique items, Map keeps key-value pairs. Generics make them type-safe (List&lt;String&gt; holds only strings). Streams let you filter, map and collect data in a clean pipeline instead of writing loops.</p>
+        <h4>Real-life example</h4><p class="example">Attendance register: a List is the roll in order, a Set is the list of unique students present, a Map is roll-number to name. A stream is the teacher filtering the register for absent students in one pass.</p>
+        <h4>Code — Java</h4>
+        <pre><code>List&lt;String&gt; names = new ArrayList&lt;&gt;(List.of(&quot;Asha&quot;, &quot;Rahul&quot;, &quot;Asha&quot;));
+Set&lt;String&gt; unique = new HashSet&lt;&gt;(names);      // {Asha, Rahul}
+Map&lt;String, Integer&gt; marks = new HashMap&lt;&gt;();
+marks.put(&quot;Asha&quot;, 90);
+
+List&lt;String&gt; toppers = names.stream()
+  .distinct()
+  .filter(n -&gt; n.startsWith(&quot;A&quot;))
+  .collect(Collectors.toList());
+System.out.println(toppers); // [Asha]</code></pre>
+        <h4>Interview questions</h4><ol><li>List vs Set vs Map — when to use each?</li><li>What do generics give you?</li><li>How is a Stream different from a loop?</li></ol>
+        <h4>Practice task</h4><p class="task">From a List of 10 integers, use a stream to get the squares of even numbers, sorted, as a new list.</p>
+      </div>
+    </article>
+    <article class="topic" data-title="multithreading &amp; concurrency basics" data-day="6" id="topic-18">
+      <div class="topic-head">
+        <label class="check-wrap"><input type="checkbox" class="topic-check" data-id="18" aria-label="Mark topic 18 complete"><span class="checkmark"></span></label>
+        <button class="topic-toggle" aria-expanded="false">
+          <span class="topic-num">18</span>
+          <span class="topic-title">Multithreading &amp; Concurrency Basics</span>
+          <span class="tag hard">Hard</span>
+          <span class="chev">&#9662;</span>
+        </button>
+      </div>
+      <div class="topic-body" hidden>
+        <h4>Simple explanation</h4><p>A thread is one line of work inside a program; multithreading runs several lines at the same time on different CPU cores. The danger is shared data: two threads changing the same variable can corrupt it (race condition). synchronized, locks and thread-safe collections protect shared data.</p>
+        <h4>Real-life example</h4><p class="example">Two cooks, one kitchen shelf: if both grab the last packet of salt at the same time, one ends up with nothing. A lock is a rule — only one cook touches the shelf at a time.</p>
+        <h4>Code — Java</h4>
+        <pre><code>class Counter {
+  private int count = 0;
+  public synchronized void increment() { count++; } // one thread at a time
+  public int get() { return count; }
+}
+// run work in a thread:
+Thread t = new Thread(() -&gt; System.out.println(&quot;running&quot;));
+t.start();
+ExecutorService pool = Executors.newFixedThreadPool(4);
+pool.submit(() -&gt; System.out.println(&quot;task in pool&quot;));</code></pre>
+        <h4>Interview questions</h4><ol><li>What is a race condition?</li><li>What does synchronized do?</li><li>Thread vs process — what is the difference?</li></ol>
+        <h4>Practice task</h4><p class="task">Write a program where 10 threads each increment a shared counter 1000 times; first without, then with synchronization, and compare the final count.</p>
+      </div>
+    </article></div>
+  </section>
+  <section class="day" id="day-7" data-day="7">
+    <div class="day-head">
+      <div><span class="day-label">Day 7 &middot; 9 Dec 2026</span>
+      <h2>Spring Boot</h2>
+      <p class="day-focus">Annotations, REST + JPA, and security.</p></div>
+      <div class="day-progress"><span id="day-7-count">0/3 done</span></div>
+    </div>
+    <div class="schedule"><h3>Today's schedule — 14-15 hours</h3><div class="sched-row"><span class="sched-name">Morning Theory</span><span class="sched-hrs">4 hrs</span><span class="sched-desc">Read the topic, understand the idea + real-life example.</span></div><div class="sched-row"><span class="sched-name">Afternoon Coding</span><span class="sched-hrs">5 hrs</span><span class="sched-desc">Type every code snippet yourself, then do the practice task.</span></div><div class="sched-row"><span class="sched-name">Evening Interview Qs</span><span class="sched-hrs">3 hrs</span><span class="sched-desc">Answer all interview questions out loud, without looking.</span></div><div class="sched-row"><span class="sched-name">Night Revision</span><span class="sched-hrs">2-3 hrs</span><span class="sched-desc">Re-do the day's checkboxes, write your own notes, plan tomorrow.</span></div></div>
+    <div class="topics">
+    <article class="topic" data-title="spring boot basics &amp; annotations" data-day="7" id="topic-19">
+      <div class="topic-head">
+        <label class="check-wrap"><input type="checkbox" class="topic-check" data-id="19" aria-label="Mark topic 19 complete"><span class="checkmark"></span></label>
+        <button class="topic-toggle" aria-expanded="false">
+          <span class="topic-num">19</span>
+          <span class="topic-title">Spring Boot Basics &amp; Annotations</span>
+          <span class="tag medium">Medium</span>
+          <span class="chev">&#9662;</span>
+        </button>
+      </div>
+      <div class="topic-body" hidden>
+        <h4>Simple explanation</h4><p>Spring Boot is the standard Java backend framework. It starts a server with almost no setup (convention over configuration) and uses annotations — small labels on code like @RestController, @GetMapping, @Service — to say what each class does. Dependency injection means Spring creates and hands you the objects you need instead of you creating them with new.</p>
+        <h4>Real-life example</h4><p class="example">Hotel: you do not build the kitchen, hire staff and wire electricity yourself — the hotel (Spring Boot) gives you everything ready, and you just put name tags (annotations) on each room saying what it is for.</p>
+        <h4>Code — Java</h4>
+        <pre><code>@SpringBootApplication
+public class App {
+  public static void main(String[] args) {
+    SpringApplication.run(App.class, args);
+  }
+}
+@RestController
+@RequestMapping(&quot;/api&quot;)
+class HelloController {
+  @GetMapping(&quot;/hello&quot;)
+  public String hello() { return &quot;Hello, Vishal&quot;; }
+}</code></pre>
+        <h4>Interview questions</h4><ol><li>What does @SpringBootApplication do?</li><li>What is dependency injection?</li><li>What is the difference between @Controller and @RestController?</li></ol>
+        <h4>Practice task</h4><p class="task">Create a Spring Boot app with one @RestController that returns your name and the current time at GET /api/me.</p>
+      </div>
+    </article>
+    <article class="topic" data-title="spring rest, jpa &amp; hibernate" data-day="7" id="topic-20">
+      <div class="topic-head">
+        <label class="check-wrap"><input type="checkbox" class="topic-check" data-id="20" aria-label="Mark topic 20 complete"><span class="checkmark"></span></label>
+        <button class="topic-toggle" aria-expanded="false">
+          <span class="topic-num">20</span>
+          <span class="topic-title">Spring REST, JPA &amp; Hibernate</span>
+          <span class="tag medium">Medium</span>
+          <span class="chev">&#9662;</span>
+        </button>
+      </div>
+      <div class="topic-body" hidden>
+        <h4>Simple explanation</h4><p>Spring MVC turns HTTP requests into method calls (@GetMapping, @PostMapping, @RequestBody). JPA + Hibernate is the bridge to the database: you write a plain Java class marked @Entity, and Hibernate creates the table, saves and loads rows for you — almost no SQL to write by hand.</p>
+        <h4>Real-life example</h4><p class="example">Translator: you speak Java (objects), the database speaks SQL (tables). Hibernate is the translator sitting between you, converting every sentence both ways.</p>
+        <h4>Code — Java</h4>
+        <pre><code>@Entity
+class User {
+  @Id @GeneratedValue
+  private Long id;
+  private String name;
+  private String email;
+}
+interface UserRepo extends JpaRepository&lt;User, Long&gt; {
+  Optional&lt;User&gt; findByEmail(String email); // query from method name!
+}
+@RestController
+class UserController {
+  @Autowired UserRepo repo;
+  @PostMapping(&quot;/users&quot;)
+  public User create(@RequestBody User u) { return repo.save(u); }
+}</code></pre>
+        <h4>Interview questions</h4><ol><li>What is the difference between JPA and Hibernate?</li><li>What does JpaRepository give you for free?</li><li>How does findByEmail become a SQL query?</li></ol>
+        <h4>Practice task</h4><p class="task">Build a Spring Boot CRUD for a Book entity (title, author) backed by H2 or MySQL, with find-by-author working.</p>
+      </div>
+    </article>
+    <article class="topic" data-title="spring security basics" data-day="7" id="topic-21">
+      <div class="topic-head">
+        <label class="check-wrap"><input type="checkbox" class="topic-check" data-id="21" aria-label="Mark topic 21 complete"><span class="checkmark"></span></label>
+        <button class="topic-toggle" aria-expanded="false">
+          <span class="topic-num">21</span>
+          <span class="topic-title">Spring Security Basics</span>
+          <span class="tag hard">Hard</span>
+          <span class="chev">&#9662;</span>
+        </button>
+      </div>
+      <div class="topic-body" hidden>
+        <h4>Simple explanation</h4><p>Spring Security is a filter chain that sits in front of your app: every request passes through it. It checks who you are (authentication — login, JWT) and what you are allowed to do (authorization — roles like ADMIN vs USER). You configure it once, and it protects every route.</p>
+        <h4>Real-life example</h4><p class="example">Building security guard: the guard checks your ID card at the gate (authentication), then checks whether your card allows the 3rd floor or only the ground floor (authorization).</p>
+        <h4>Code — Java</h4>
+        <pre><code>@Configuration
+@EnableWebSecurity
+class SecurityConfig {
+  @Bean
+  SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
+    return http
+      .csrf(csrf -&gt; csrf.disable())
+      .authorizeHttpRequests(auth -&gt; auth
+        .requestMatchers(&quot;/api/public/**&quot;).permitAll()
+        .requestMatchers(&quot;/api/admin/**&quot;).hasRole(&quot;ADMIN&quot;)
+        .anyRequest().authenticated())
+      .httpBasic(Customizer.withDefaults())
+      .build();
+  }
+}</code></pre>
+        <h4>Interview questions</h4><ol><li>Authentication vs authorization — what is the difference?</li><li>What is a security filter chain?</li><li>How do you protect one route for ADMIN only?</li></ol>
+        <h4>Practice task</h4><p class="task">Secure a Spring Boot app so /api/public is open, /api/user needs any login, and /api/admin needs the ADMIN role.</p>
+      </div>
+    </article></div>
+  </section>
+  <section class="day" id="day-8" data-day="8">
+    <div class="day-head">
+      <div><span class="day-label">Day 8 &middot; 10 Dec 2026</span>
+      <h2>Databases SQL</h2>
+      <p class="day-focus">Queries, transactions and real Postgres/MySQL use.</p></div>
+      <div class="day-progress"><span id="day-8-count">0/3 done</span></div>
+    </div>
+    <div class="schedule"><h3>Today's schedule — 14-15 hours</h3><div class="sched-row"><span class="sched-name">Morning Theory</span><span class="sched-hrs">4 hrs</span><span class="sched-desc">Read the topic, understand the idea + real-life example.</span></div><div class="sched-row"><span class="sched-name">Afternoon Coding</span><span class="sched-hrs">5 hrs</span><span class="sched-desc">Type every code snippet yourself, then do the practice task.</span></div><div class="sched-row"><span class="sched-name">Evening Interview Qs</span><span class="sched-hrs">3 hrs</span><span class="sched-desc">Answer all interview questions out loud, without looking.</span></div><div class="sched-row"><span class="sched-name">Night Revision</span><span class="sched-hrs">2-3 hrs</span><span class="sched-desc">Re-do the day's checkboxes, write your own notes, plan tomorrow.</span></div></div>
+    <div class="topics">
+    <article class="topic" data-title="sql basics - select, joins &amp; indexes" data-day="8" id="topic-22">
+      <div class="topic-head">
+        <label class="check-wrap"><input type="checkbox" class="topic-check" data-id="22" aria-label="Mark topic 22 complete"><span class="checkmark"></span></label>
+        <button class="topic-toggle" aria-expanded="false">
+          <span class="topic-num">22</span>
+          <span class="topic-title">SQL Basics - SELECT, JOINs &amp; Indexes</span>
+          <span class="tag easy">Easy</span>
+          <span class="chev">&#9662;</span>
+        </button>
+      </div>
+      <div class="topic-body" hidden>
+        <h4>Simple explanation</h4><p>SQL is the language of relational databases. SELECT reads rows, WHERE filters them, JOIN combines rows from two tables (for example orders with their customer), GROUP BY summarises. An index is like a book&#x27;s index page — the database finds rows fast instead of scanning the whole table.</p>
+        <h4>Real-life example</h4><p class="example">Phonebook: finding &#x27;Rajput&#x27; by scanning every page is a full scan; the alphabetical index at the back jumps straight to the page. A JOIN is matching a phonebook entry with the same person&#x27;s address book entry.</p>
+        <h4>Code — SQL</h4>
+        <pre><code>SELECT u.name, COUNT(o.id) AS orders
+FROM users u
+LEFT JOIN orders o ON o.user_id = u.id
+WHERE u.active = true
+GROUP BY u.name
+ORDER BY orders DESC
+LIMIT 5;
+
+CREATE INDEX idx_orders_user ON orders(user_id);
+-- index speeds up lookups by user_id</code></pre>
+        <h4>Interview questions</h4><ol><li>What is the difference between INNER JOIN and LEFT JOIN?</li><li>What is an index and when does it slow things down?</li><li>What does GROUP BY do?</li></ol>
+        <h4>Practice task</h4><p class="task">Write SQL to find the top 3 customers by total order amount, using a JOIN, GROUP BY and ORDER BY.</p>
+      </div>
+    </article>
+    <article class="topic" data-title="normalization, transactions &amp; acid" data-day="8" id="topic-23">
+      <div class="topic-head">
+        <label class="check-wrap"><input type="checkbox" class="topic-check" data-id="23" aria-label="Mark topic 23 complete"><span class="checkmark"></span></label>
+        <button class="topic-toggle" aria-expanded="false">
+          <span class="topic-num">23</span>
+          <span class="topic-title">Normalization, Transactions &amp; ACID</span>
+          <span class="tag medium">Medium</span>
+          <span class="chev">&#9662;</span>
+        </button>
+      </div>
+      <div class="topic-body" hidden>
+        <h4>Simple explanation</h4><p>Normalization organises tables so each fact is stored once — no repeated customer address on every order row. A transaction is a group of changes that succeed together or fail together. ACID promises: Atomicity (all or nothing), Consistency (rules always hold), Isolation (transactions do not see each other&#x27;s half-work), Durability (committed data survives a crash).</p>
+        <h4>Real-life example</h4><p class="example">Money transfer: taking Rs 500 from A and giving it to B must happen together — if the second step fails, the first must roll back, or money vanishes. That is atomicity.</p>
+        <h4>Code — SQL</h4>
+        <pre><code>-- transfer 500 from account 1 to account 2, safely:
+BEGIN;
+UPDATE accounts SET balance = balance - 500 WHERE id = 1;
+UPDATE accounts SET balance = balance + 500 WHERE id = 2;
+COMMIT;   -- if anything fails: ROLLBACK;
+
+-- 1NF: one value per cell; 2NF: no partial keys;
+-- 3NF: no column depends on another non-key column</code></pre>
+        <h4>Interview questions</h4><ol><li>What is ACID?</li><li>What is the difference between 1NF, 2NF and 3NF?</li><li>What happens if a transaction fails halfway?</li></ol>
+        <h4>Practice task</h4><p class="task">Design tables for a shop (customers, orders, items) in 3NF, then write a transaction that places an order and reduces stock together.</p>
+      </div>
+    </article>
+    <article class="topic" data-title="postgresql / mysql in practice" data-day="8" id="topic-24">
+      <div class="topic-head">
+        <label class="check-wrap"><input type="checkbox" class="topic-check" data-id="24" aria-label="Mark topic 24 complete"><span class="checkmark"></span></label>
+        <button class="topic-toggle" aria-expanded="false">
+          <span class="topic-num">24</span>
+          <span class="topic-title">PostgreSQL / MySQL in Practice</span>
+          <span class="tag medium">Medium</span>
+          <span class="chev">&#9662;</span>
+        </button>
+      </div>
+      <div class="topic-body" hidden>
+        <h4>Simple explanation</h4><p>PostgreSQL and MySQL are the two most-used open-source relational databases. In practice you: design the schema, add indexes on the columns you filter by, use connection pooling so the app reuses database connections instead of opening a new one per request, and back up regularly. PostgreSQL adds JSONB, arrays and stronger features; MySQL is simpler and very common in hosting.</p>
+        <h4>Real-life example</h4><p class="example">Library: the schema is the catalogue system, the pool is the set of librarians — instead of hiring a new librarian for every visitor, the same few serve everyone in turn.</p>
+        <h4>Code — SQL</h4>
+        <pre><code>-- PostgreSQL: JSONB column for flexible data
+CREATE TABLE products (
+  id SERIAL PRIMARY KEY,
+  name TEXT NOT NULL,
+  meta JSONB
+);
+INSERT INTO products (name, meta)
+VALUES (&#x27;Laptop&#x27;, &#x27;{&quot;ram&quot;: &quot;16GB&quot;, &quot;ssd&quot;: &quot;512GB&quot;}&#x27;);
+SELECT * FROM products WHERE meta-&gt;&gt;&#x27;ram&#x27; = &#x27;16GB&#x27;;
+
+-- check slow queries in Postgres:
+EXPLAIN ANALYZE SELECT * FROM orders WHERE user_id = 5;</code></pre>
+        <h4>Interview questions</h4><ol><li>PostgreSQL vs MySQL — when to pick which?</li><li>What is connection pooling and why does it matter?</li><li>What does EXPLAIN ANALYZE tell you?</li></ol>
+        <h4>Practice task</h4><p class="task">Create a products table with an index, insert 1000 rows, and use EXPLAIN to compare the query with and without the index.</p>
+      </div>
+    </article></div>
+  </section>
+  <section class="day" id="day-9" data-day="9">
+    <div class="day-head">
+      <div><span class="day-label">Day 9 &middot; 11 Dec 2026</span>
+      <h2>NoSQL &amp; Data Modelling</h2>
+      <p class="day-focus">MongoDB, schema design and Redis caching.</p></div>
+      <div class="day-progress"><span id="day-9-count">0/3 done</span></div>
+    </div>
+    <div class="schedule"><h3>Today's schedule — 14-15 hours</h3><div class="sched-row"><span class="sched-name">Morning Theory</span><span class="sched-hrs">4 hrs</span><span class="sched-desc">Read the topic, understand the idea + real-life example.</span></div><div class="sched-row"><span class="sched-name">Afternoon Coding</span><span class="sched-hrs">5 hrs</span><span class="sched-desc">Type every code snippet yourself, then do the practice task.</span></div><div class="sched-row"><span class="sched-name">Evening Interview Qs</span><span class="sched-hrs">3 hrs</span><span class="sched-desc">Answer all interview questions out loud, without looking.</span></div><div class="sched-row"><span class="sched-name">Night Revision</span><span class="sched-hrs">2-3 hrs</span><span class="sched-desc">Re-do the day's checkboxes, write your own notes, plan tomorrow.</span></div></div>
+    <div class="topics">
+    <article class="topic" data-title="mongodb - documents, aggregation" data-day="9" id="topic-25">
+      <div class="topic-head">
+        <label class="check-wrap"><input type="checkbox" class="topic-check" data-id="25" aria-label="Mark topic 25 complete"><span class="checkmark"></span></label>
+        <button class="topic-toggle" aria-expanded="false">
+          <span class="topic-num">25</span>
+          <span class="topic-title">MongoDB - Documents, Aggregation</span>
+          <span class="tag medium">Medium</span>
+          <span class="chev">&#9662;</span>
+        </button>
+      </div>
+      <div class="topic-body" hidden>
+        <h4>Simple explanation</h4><p>MongoDB stores data as flexible JSON-like documents grouped in collections — no fixed table columns. You embed related data inside one document (an order with its items) instead of joining tables. The aggregation pipeline chains stages ($match, $group, $sort) to analyse data step by step.</p>
+        <h4>Real-life example</h4><p class="example">File cabinet: a SQL table is a fixed form every file must fill; a MongoDB document is a folder — each folder can hold different papers, and an order folder holds the bill, items and address together.</p>
+        <h4>Code — JavaScript</h4>
+        <pre><code>db.users.insertOne({ name: &quot;Vishal&quot;, age: 25, tags: [&quot;dev&quot;, &quot;backend&quot;] });
+db.users.find({ age: { $gte: 18 } });
+
+// aggregation: total sales per category
+db.orders.aggregate([
+  { $match: { status: &quot;paid&quot; } },
+  { $group: { _id: &quot;$category&quot;, total: { $sum: &quot;$amount&quot; } } },
+  { $sort: { total: -1 } }
+]);</code></pre>
+        <h4>Interview questions</h4><ol><li>When is MongoDB a better choice than SQL?</li><li>Embed vs reference — how do you decide?</li><li>What is an aggregation pipeline?</li></ol>
+        <h4>Practice task</h4><p class="task">Model a blog (posts + comments) in MongoDB, then write an aggregation that counts comments per post.</p>
+      </div>
+    </article>
+    <article class="topic" data-title="data modelling &amp; schema design" data-day="9" id="topic-26">
+      <div class="topic-head">
+        <label class="check-wrap"><input type="checkbox" class="topic-check" data-id="26" aria-label="Mark topic 26 complete"><span class="checkmark"></span></label>
+        <button class="topic-toggle" aria-expanded="false">
+          <span class="topic-num">26</span>
+          <span class="topic-title">Data Modelling &amp; Schema Design</span>
+          <span class="tag medium">Medium</span>
+          <span class="chev">&#9662;</span>
+        </button>
+      </div>
+      <div class="topic-body" hidden>
+        <h4>Simple explanation</h4><p>Data modelling is deciding what your data looks like before you build: which tables/collections, which fields, which relationships. The questions are always the same — what do we query most, what must stay consistent, what will grow? Good modelling makes the common query fast and simple; bad modelling makes every feature painful.</p>
+        <h4>Real-life example</h4><p class="example">House plan: before building, you decide where the kitchen, bedrooms and doors go based on how the family actually lives. Moving walls later is expensive — same with changing a schema after launch.</p>
+        <h4>Code — JavaScript</h4>
+        <pre><code>// SQL: separate tables, join when needed
+// users (id, name) | orders (id, user_id, total) | items (order_id, product)
+
+// MongoDB: embed what you always read together
+{
+  _id: 1, name: &quot;Vishal&quot;,
+  orders: [ { id: 101, total: 499, items: [&quot;Book&quot;] } ]
+}
+// Rule of thumb: embed for &quot;read together, small, rarely changes&quot;;
+// reference for &quot;large, shared, changes often&quot;.</code></pre>
+        <h4>Interview questions</h4><ol><li>How do you choose between embedding and referencing?</li><li>What is a one-to-many relationship in SQL vs MongoDB?</li><li>Why should you design for your read patterns?</li></ol>
+        <h4>Practice task</h4><p class="task">Design the data model for a food-delivery app (restaurants, menu, orders, riders) in both SQL tables and MongoDB documents, and justify each choice.</p>
+      </div>
+    </article>
+    <article class="topic" data-title="redis caching &amp; sessions" data-day="9" id="topic-27">
+      <div class="topic-head">
+        <label class="check-wrap"><input type="checkbox" class="topic-check" data-id="27" aria-label="Mark topic 27 complete"><span class="checkmark"></span></label>
+        <button class="topic-toggle" aria-expanded="false">
+          <span class="topic-num">27</span>
+          <span class="topic-title">Redis Caching &amp; Sessions</span>
+          <span class="tag medium">Medium</span>
+          <span class="chev">&#9662;</span>
+        </button>
+      </div>
+      <div class="topic-body" hidden>
+        <h4>Simple explanation</h4><p>Redis is an in-memory store — data lives in RAM, so reads take under a millisecond. It is used for caching (store the answer to an expensive query), sessions (who is logged in), rate-limit counters and queues. Cache rule: check Redis first; if missing, read the database, store the answer in Redis, then return it.</p>
+        <h4>Real-life example</h4><p class="example">Notebook on your desk vs the library: the notebook (Redis) has the answers you need often, instantly. The library (database) has everything but takes a trip every time.</p>
+        <h4>Code — JavaScript</h4>
+        <pre><code>const redis = require(&quot;redis&quot;);
+const client = redis.createClient();
+await client.connect();
+
+async function getUser(id) {
+  const cached = await client.get(`user:${id}`);
+  if (cached) return JSON.parse(cached);   // cache hit
+  const user = await db.users.findById(id); // slow DB read
+  await client.set(`user:${id}`, JSON.stringify(user), { EX: 300 }); // 5 min
+  return user;
+}</code></pre>
+        <h4>Interview questions</h4><ol><li>Why is Redis so fast?</li><li>What is cache-aside pattern?</li><li>What happens when cached data goes stale?</li></ol>
+        <h4>Practice task</h4><p class="task">Add Redis caching to a GET /products route with a 60-second expiry, and add a route that clears the cache on product update.</p>
+      </div>
+    </article></div>
+  </section>
+  <section class="day" id="day-10" data-day="10">
+    <div class="day-head">
+      <div><span class="day-label">Day 10 &middot; 12 Dec 2026</span>
+      <h2>Auth &amp; Security</h2>
+      <p class="day-focus">JWT, hashing, CORS, OWASP and rate limiting.</p></div>
+      <div class="day-progress"><span id="day-10-count">0/3 done</span></div>
+    </div>
+    <div class="schedule"><h3>Today's schedule — 14-15 hours</h3><div class="sched-row"><span class="sched-name">Morning Theory</span><span class="sched-hrs">4 hrs</span><span class="sched-desc">Read the topic, understand the idea + real-life example.</span></div><div class="sched-row"><span class="sched-name">Afternoon Coding</span><span class="sched-hrs">5 hrs</span><span class="sched-desc">Type every code snippet yourself, then do the practice task.</span></div><div class="sched-row"><span class="sched-name">Evening Interview Qs</span><span class="sched-hrs">3 hrs</span><span class="sched-desc">Answer all interview questions out loud, without looking.</span></div><div class="sched-row"><span class="sched-name">Night Revision</span><span class="sched-hrs">2-3 hrs</span><span class="sched-desc">Re-do the day's checkboxes, write your own notes, plan tomorrow.</span></div></div>
+    <div class="topics">
+    <article class="topic" data-title="jwt, oauth2 &amp; sessions" data-day="10" id="topic-28">
+      <div class="topic-head">
+        <label class="check-wrap"><input type="checkbox" class="topic-check" data-id="28" aria-label="Mark topic 28 complete"><span class="checkmark"></span></label>
+        <button class="topic-toggle" aria-expanded="false">
+          <span class="topic-num">28</span>
+          <span class="topic-title">JWT, OAuth2 &amp; Sessions</span>
+          <span class="tag medium">Medium</span>
+          <span class="chev">&#9662;</span>
+        </button>
+      </div>
+      <div class="topic-body" hidden>
+        <h4>Simple explanation</h4><p>A JWT is a signed token the server gives after login — the client sends it with every request, and the server verifies the signature without asking the database. OAuth2 is &#x27;login with Google/GitHub&#x27;: your app asks Google to confirm who the user is, instead of handling passwords yourself. Sessions keep login state on the server and give the browser only a session id cookie.</p>
+        <h4>Real-life example</h4><p class="example">Movie ticket: a JWT is the ticket itself — it has your seat and show printed on it, and the guard just checks it is genuine. A session is the cloakroom token — the guard keeps your coat (data) and you only carry the small token.</p>
+        <h4>Code — JavaScript</h4>
+        <pre><code>const jwt = require(&quot;jsonwebtoken&quot;);
+// after checking password:
+const token = jwt.sign(
+  { userId: 7, role: &quot;user&quot; },
+  process.env.JWT_SECRET,
+  { expiresIn: &quot;1h&quot; }
+);
+// on protected routes:
+const payload = jwt.verify(token, process.env.JWT_SECRET);
+console.log(payload.userId); // 7
+// never put passwords or secrets inside a JWT payload!</code></pre>
+        <h4>Interview questions</h4><ol><li>What are the 3 parts of a JWT?</li><li>JWT vs session — when to use which?</li><li>What is OAuth2 and what problem does it solve?</li></ol>
+        <h4>Practice task</h4><p class="task">Build login that returns a JWT and a protected GET /me route that reads the user from the token and rejects requests without one (401).</p>
+      </div>
+    </article>
+    <article class="topic" data-title="password hashing, cors &amp; owasp top 10" data-day="10" id="topic-29">
+      <div class="topic-head">
+        <label class="check-wrap"><input type="checkbox" class="topic-check" data-id="29" aria-label="Mark topic 29 complete"><span class="checkmark"></span></label>
+        <button class="topic-toggle" aria-expanded="false">
+          <span class="topic-num">29</span>
+          <span class="topic-title">Password Hashing, CORS &amp; OWASP Top 10</span>
+          <span class="tag hard">Hard</span>
+          <span class="chev">&#9662;</span>
+        </button>
+      </div>
+      <div class="topic-body" hidden>
+        <h4>Simple explanation</h4><p>Never store plain passwords — hash them with bcrypt, which is slow on purpose so attackers cannot guess millions per second. CORS is the browser rule that decides which other websites may call your API. OWASP Top 10 is the list of the most common web attacks: injection, broken access control, sensitive data exposure, and more.</p>
+        <h4>Real-life example</h4><p class="example">Safe: a hashed password is like a fingerprint — you can check a finger against it, but you cannot rebuild the finger from the print. CORS is the society gate that only lets listed guests&#x27; cars in.</p>
+        <h4>Code — JavaScript</h4>
+        <pre><code>const bcrypt = require(&quot;bcrypt&quot;);
+const hash = await bcrypt.hash(&quot;myPassword123&quot;, 10); // store this
+const ok = await bcrypt.compare(&quot;myPassword123&quot;, hash); // true
+
+// CORS: allow only your frontend
+const cors = require(&quot;cors&quot;);
+app.use(cors({ origin: &quot;https://myapp.com&quot;, credentials: true }));
+
+// OWASP basics: never build SQL with string concat —
+// use parameters: db.query(&quot;SELECT * FROM users WHERE id = ?&quot;, [id])</code></pre>
+        <h4>Interview questions</h4><ol><li>Why bcrypt instead of MD5 or SHA256 for passwords?</li><li>What is CORS and why does the browser block cross-origin calls?</li><li>Name 3 OWASP Top 10 risks and how to prevent them.</li></ol>
+        <h4>Practice task</h4><p class="task">Write a register + login flow using bcrypt hashing, and configure CORS to allow only http://localhost:3000.</p>
+      </div>
+    </article>
+    <article class="topic" data-title="rate limiting &amp; api security" data-day="10" id="topic-30">
+      <div class="topic-head">
+        <label class="check-wrap"><input type="checkbox" class="topic-check" data-id="30" aria-label="Mark topic 30 complete"><span class="checkmark"></span></label>
+        <button class="topic-toggle" aria-expanded="false">
+          <span class="topic-num">30</span>
+          <span class="topic-title">Rate Limiting &amp; API Security</span>
+          <span class="tag medium">Medium</span>
+          <span class="chev">&#9662;</span>
+        </button>
+      </div>
+      <div class="topic-body" hidden>
+        <h4>Simple explanation</h4><p>Rate limiting caps how many requests one user or IP can make in a time window (for example 100 requests per 15 minutes) — it stops brute-force logins and abuse. API security also means: hide version details, validate everything, use HTTPS, rotate secrets, and never return stack traces to clients.</p>
+        <h4>Real-life example</h4><p class="example">Metro token gate: one card can pass only so many times per hour. If someone tries to rush through 500 times, the gate locks them out for a while.</p>
+        <h4>Code — JavaScript</h4>
+        <pre><code>const rateLimit = require(&quot;express-rate-limit&quot;);
+const loginLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,   // 15 minutes
+  max: 5,                      // 5 login tries only
+  message: { error: &quot;Too many attempts, try later&quot; },
+});
+app.post(&quot;/login&quot;, loginLimiter, loginHandler);
+
+// security headers in one line:
+const helmet = require(&quot;helmet&quot;);
+app.use(helmet());</code></pre>
+        <h4>Interview questions</h4><ol><li>What problem does rate limiting solve?</li><li>How would you rate-limit per user instead of per IP?</li><li>What is helmet and what does it do?</li></ol>
+        <h4>Practice task</h4><p class="task">Add rate limiting to your login route (5 tries / 15 min) and helmet to the whole app, then test with 6 rapid login attempts.</p>
+      </div>
+    </article></div>
+  </section>
+  <section class="day" id="day-11" data-day="11">
+    <div class="day-head">
+      <div><span class="day-label">Day 11 &middot; 13 Dec 2026</span>
+      <h2>Advanced Backend</h2>
+      <p class="day-focus">Queues, WebSockets and microservices.</p></div>
+      <div class="day-progress"><span id="day-11-count">0/3 done</span></div>
+    </div>
+    <div class="schedule"><h3>Today's schedule — 14-15 hours</h3><div class="sched-row"><span class="sched-name">Morning Theory</span><span class="sched-hrs">4 hrs</span><span class="sched-desc">Read the topic, understand the idea + real-life example.</span></div><div class="sched-row"><span class="sched-name">Afternoon Coding</span><span class="sched-hrs">5 hrs</span><span class="sched-desc">Type every code snippet yourself, then do the practice task.</span></div><div class="sched-row"><span class="sched-name">Evening Interview Qs</span><span class="sched-hrs">3 hrs</span><span class="sched-desc">Answer all interview questions out loud, without looking.</span></div><div class="sched-row"><span class="sched-name">Night Revision</span><span class="sched-hrs">2-3 hrs</span><span class="sched-desc">Re-do the day's checkboxes, write your own notes, plan tomorrow.</span></div></div>
+    <div class="topics">
+    <article class="topic" data-title="queues - rabbitmq / bullmq basics" data-day="11" id="topic-31">
+      <div class="topic-head">
+        <label class="check-wrap"><input type="checkbox" class="topic-check" data-id="31" aria-label="Mark topic 31 complete"><span class="checkmark"></span></label>
+        <button class="topic-toggle" aria-expanded="false">
+          <span class="topic-num">31</span>
+          <span class="topic-title">Queues - RabbitMQ / BullMQ Basics</span>
+          <span class="tag hard">Hard</span>
+          <span class="chev">&#9662;</span>
+        </button>
+      </div>
+      <div class="topic-body" hidden>
+        <h4>Simple explanation</h4><p>A queue holds jobs to be done later: the API puts a job in the queue and replies instantly, while worker processes pick jobs up one by one. This keeps the API fast when work is slow (sending emails, resizing images, generating PDFs). RabbitMQ is a standalone message broker; BullMQ is a queue built on Redis.</p>
+        <h4>Real-life example</h4><p class="example">Restaurant token system: the waiter takes your order (adds to queue) and moves on; the kitchen (workers) prepares orders one by one. Nobody waits at the counter while food cooks.</p>
+        <h4>Code — JavaScript</h4>
+        <pre><code>const { Queue } = require(&quot;bullmq&quot;);
+const emailQueue = new Queue(&quot;emails&quot;, { connection: { host: &quot;localhost&quot; } });
+// producer (API): add a job, reply fast
+await emailQueue.add(&quot;welcome&quot;, { to: &quot;vishal@mail.com&quot; });
+
+// worker: processes jobs one by one
+const { Worker } = require(&quot;bullmq&quot;);
+new Worker(&quot;emails&quot;, async (job) =&gt; {
+  await sendEmail(job.data.to);
+  console.log(&quot;sent&quot;, job.id);
+});</code></pre>
+        <h4>Interview questions</h4><ol><li>Why use a queue instead of doing the work in the API request?</li><li>What happens if a worker crashes mid-job?</li><li>RabbitMQ vs BullMQ — how do they differ?</li></ol>
+        <h4>Practice task</h4><p class="task">Build a BullMQ queue: POST /signup adds a &#x27;welcome email&#x27; job; a worker logs the email send. Add 3 jobs and watch them process.</p>
+      </div>
+    </article>
+    <article class="topic" data-title="websockets &amp; real-time" data-day="11" id="topic-32">
+      <div class="topic-head">
+        <label class="check-wrap"><input type="checkbox" class="topic-check" data-id="32" aria-label="Mark topic 32 complete"><span class="checkmark"></span></label>
+        <button class="topic-toggle" aria-expanded="false">
+          <span class="topic-num">32</span>
+          <span class="topic-title">WebSockets &amp; Real-time</span>
+          <span class="tag medium">Medium</span>
+          <span class="chev">&#9662;</span>
+        </button>
+      </div>
+      <div class="topic-body" hidden>
+        <h4>Simple explanation</h4><p>HTTP is one question, one answer — the client must ask again for updates. A WebSocket opens one long two-way connection: either side can send a message at any time. That is how chat apps, live scores and notifications work. Socket.io is the popular library that adds rooms and reconnects on top of WebSockets.</p>
+        <h4>Real-life example</h4><p class="example">Phone call vs letters: HTTP is posting letters back and forth; a WebSocket is a phone call — both sides talk whenever they want on the same open line.</p>
+        <h4>Code — JavaScript</h4>
+        <pre><code>const { Server } = require(&quot;socket.io&quot;);
+const io = new Server(httpServer);
+io.on(&quot;connection&quot;, (socket) =&gt; {
+  console.log(&quot;user connected&quot;, socket.id);
+  socket.on(&quot;chat&quot;, (msg) =&gt; {
+    io.emit(&quot;chat&quot;, msg);   // broadcast to everyone
+  });
+});
+// client side:
+// const s = io(&quot;http://localhost:3000&quot;);
+// s.emit(&quot;chat&quot;, &quot;hello&quot;);
+// s.on(&quot;chat&quot;, (msg) =&gt; console.log(msg));</code></pre>
+        <h4>Interview questions</h4><ol><li>How is a WebSocket different from HTTP?</li><li>What is the difference between polling and WebSockets?</li><li>What are Socket.io rooms used for?</li></ol>
+        <h4>Practice task</h4><p class="task">Build a tiny chat room with Socket.io: messages typed by one browser appear instantly in another browser tab.</p>
+      </div>
+    </article>
+    <article class="topic" data-title="microservices basics &amp; api gateway" data-day="11" id="topic-33">
+      <div class="topic-head">
+        <label class="check-wrap"><input type="checkbox" class="topic-check" data-id="33" aria-label="Mark topic 33 complete"><span class="checkmark"></span></label>
+        <button class="topic-toggle" aria-expanded="false">
+          <span class="topic-num">33</span>
+          <span class="topic-title">Microservices Basics &amp; API Gateway</span>
+          <span class="tag hard">Hard</span>
+          <span class="chev">&#9662;</span>
+        </button>
+      </div>
+      <div class="topic-body" hidden>
+        <h4>Simple explanation</h4><p>A monolith is one big app doing everything. Microservices split it into small services (users, orders, payments), each with its own database, talking over HTTP or queues. An API gateway is the single front door: clients call the gateway, which routes to the right service, checks auth, and rate-limits.</p>
+        <h4>Real-life example</h4><p class="example">Shopping mall vs one giant shop: the mall has separate shops (services) for clothes, food and electronics, each run independently, with one main entrance (gateway) where security checks everyone.</p>
+        <h4>Code — JavaScript</h4>
+        <pre><code>// API Gateway pattern (Express http-proxy):
+const { createProxyMiddleware } = require(&quot;http-proxy-middleware&quot;);
+app.use(&quot;/users&quot;, createProxyMiddleware({ target: &quot;http://users-svc:4001&quot; }));
+app.use(&quot;/orders&quot;, createProxyMiddleware({ target: &quot;http://orders-svc:4002&quot; }));
+// client calls gateway:3000/users  -&gt;  users service
+// benefits: one auth check, one rate limit, services scale alone
+// costs: more moving parts, network calls, distributed tracing</code></pre>
+        <h4>Interview questions</h4><ol><li>Monolith vs microservices — when is each right?</li><li>What does an API gateway do?</li><li>What new problems do microservices create?</li></ol>
+        <h4>Practice task</h4><p class="task">Draw the microservices diagram for a food-delivery app (auth, restaurants, orders, payments, notifications) and list which service owns which data.</p>
+      </div>
+    </article></div>
+  </section>
+  <section class="day" id="day-12" data-day="12">
+    <div class="day-head">
+      <div><span class="day-label">Day 12 &middot; 14 Dec 2026</span>
+      <h2>Testing &amp; Performance</h2>
+      <p class="day-focus">Jest/JUnit, profiling, scaling and patterns.</p></div>
+      <div class="day-progress"><span id="day-12-count">0/3 done</span></div>
+    </div>
+    <div class="schedule"><h3>Today's schedule — 14-15 hours</h3><div class="sched-row"><span class="sched-name">Morning Theory</span><span class="sched-hrs">4 hrs</span><span class="sched-desc">Read the topic, understand the idea + real-life example.</span></div><div class="sched-row"><span class="sched-name">Afternoon Coding</span><span class="sched-hrs">5 hrs</span><span class="sched-desc">Type every code snippet yourself, then do the practice task.</span></div><div class="sched-row"><span class="sched-name">Evening Interview Qs</span><span class="sched-hrs">3 hrs</span><span class="sched-desc">Answer all interview questions out loud, without looking.</span></div><div class="sched-row"><span class="sched-name">Night Revision</span><span class="sched-hrs">2-3 hrs</span><span class="sched-desc">Re-do the day's checkboxes, write your own notes, plan tomorrow.</span></div></div>
+    <div class="topics">
+    <article class="topic" data-title="unit &amp; integration testing (jest / junit)" data-day="12" id="topic-34">
+      <div class="topic-head">
+        <label class="check-wrap"><input type="checkbox" class="topic-check" data-id="34" aria-label="Mark topic 34 complete"><span class="checkmark"></span></label>
+        <button class="topic-toggle" aria-expanded="false">
+          <span class="topic-num">34</span>
+          <span class="topic-title">Unit &amp; Integration Testing (Jest / JUnit)</span>
+          <span class="tag medium">Medium</span>
+          <span class="chev">&#9662;</span>
+        </button>
+      </div>
+      <div class="topic-body" hidden>
+        <h4>Simple explanation</h4><p>Unit tests check one small function in isolation; integration tests check several parts working together (API + database). Jest is the standard for JavaScript, JUnit for Java. Good tests run fast, test one thing each, and run automatically on every push so broken code never reaches production.</p>
+        <h4>Real-life example</h4><p class="example">Tasting while cooking: a unit test is tasting the salt in one spoon (one function); an integration test is tasting the full dish (API + DB together) before serving it to guests.</p>
+        <h4>Code — JavaScript</h4>
+        <pre><code>// sum.js
+function sum(a, b) { return a + b; }
+module.exports = sum;
+
+// sum.test.js  (Jest)
+const sum = require(&quot;./sum&quot;);
+test(&quot;adds 1 + 2 to equal 3&quot;, () =&gt; {
+  expect(sum(1, 2)).toBe(3);
+});
+test(&quot;adds negative numbers&quot;, () =&gt; {
+  expect(sum(-1, -2)).toBe(-3);
+});
+// run: npx jest
+// API test (supertest): request(app).get(&quot;/users&quot;).expect(200)</code></pre>
+        <h4>Interview questions</h4><ol><li>Unit test vs integration test — what is the difference?</li><li>What should you mock in a unit test?</li><li>What is test coverage and is 100% a good goal?</li></ol>
+        <h4>Practice task</h4><p class="task">Write Jest tests for a validateEmail function (valid, invalid, empty) and one supertest for GET /health returning 200.</p>
+      </div>
+    </article>
+    <article class="topic" data-title="performance, profiling &amp; scaling" data-day="12" id="topic-35">
+      <div class="topic-head">
+        <label class="check-wrap"><input type="checkbox" class="topic-check" data-id="35" aria-label="Mark topic 35 complete"><span class="checkmark"></span></label>
+        <button class="topic-toggle" aria-expanded="false">
+          <span class="topic-num">35</span>
+          <span class="topic-title">Performance, Profiling &amp; Scaling</span>
+          <span class="tag hard">Hard</span>
+          <span class="chev">&#9662;</span>
+        </button>
+      </div>
+      <div class="topic-body" hidden>
+        <h4>Simple explanation</h4><p>Performance work starts with measuring, not guessing: profile to find the slow part (slow query? too many queries? blocking code?). Common fixes: add the missing index, fix N+1 queries (fetch related data in one query), cache hot data, paginate big lists, and use a CDN for static files. Scaling means handling more users: vertical (bigger machine) first, then horizontal (more machines behind a load balancer).</p>
+        <h4>Real-life example</h4><p class="example">Traffic jam: profiling finds exactly which crossing is jammed. Adding a flyover (index), carpooling (batching N+1 into one query) and opening a second road (horizontal scaling) each fix a different jam.</p>
+        <h4>Code — JavaScript</h4>
+        <pre><code>// N+1 problem: 1 query for users + N queries for each user&#x27;s orders
+// BAD:
+for (const u of users) { u.orders = await db.orders(u.id); }
+// GOOD: one query with JOIN / IN (...)
+const orders = await db.query(
+  &quot;SELECT * FROM orders WHERE user_id IN (?)&quot;, [userIds]);
+
+// paginate big lists — never return 100k rows:
+app.get(&quot;/users&quot;, async (req, res) =&gt; {
+  const page = Number(req.query.page || 1);
+  const rows = await db.query(&quot;SELECT * FROM users LIMIT 20 OFFSET ?&quot;, [(page - 1) * 20]);
+  res.json(rows);
+});</code></pre>
+        <h4>Interview questions</h4><ol><li>What is the N+1 query problem and how do you fix it?</li><li>Vertical vs horizontal scaling?</li><li>How do you find the slowest part of your app?</li></ol>
+        <h4>Practice task</h4><p class="task">Take an API that returns all 10,000 products and fix it: add pagination (20 per page) and measure the response time before and after.</p>
+      </div>
+    </article>
+    <article class="topic" data-title="design patterns for backend" data-day="12" id="topic-36">
+      <div class="topic-head">
+        <label class="check-wrap"><input type="checkbox" class="topic-check" data-id="36" aria-label="Mark topic 36 complete"><span class="checkmark"></span></label>
+        <button class="topic-toggle" aria-expanded="false">
+          <span class="topic-num">36</span>
+          <span class="topic-title">Design Patterns for Backend</span>
+          <span class="tag hard">Hard</span>
+          <span class="chev">&#9662;</span>
+        </button>
+      </div>
+      <div class="topic-body" hidden>
+        <h4>Simple explanation</h4><p>Design patterns are proven solutions to repeated problems. Singleton: one shared instance (database connection). Factory: a function that creates the right object for you. Repository: all database code lives in one layer so routes never touch SQL. Middleware/chain: requests pass through a chain of handlers. MVC: split code into Model, View, Controller layers.</p>
+        <h4>Real-life example</h4><p class="example">Cookbook recipes: a pattern is a tested recipe — you do not invent a new way to make bread every morning, you follow the recipe that already works and adjust the filling.</p>
+        <h4>Code — JavaScript</h4>
+        <pre><code>// Repository pattern: routes never see SQL
+class UserRepository {
+  constructor(db) { this.db = db; }
+  async findById(id) {
+    return this.db.query(&quot;SELECT * FROM users WHERE id = ?&quot;, [id]);
+  }
+}
+// Singleton: one DB pool shared everywhere
+let pool;
+function getPool() {
+  if (!pool) pool = createPool({ host: &quot;localhost&quot; });
+  return pool;
+}
+// Factory: create the right notifier
+function notifier(type) {
+  return type === &quot;sms&quot; ? new SmsNotifier() : new EmailNotifier();
+}</code></pre>
+        <h4>Interview questions</h4><ol><li>What is the Repository pattern and why use it?</li><li>When is Singleton useful and when is it an anti-pattern?</li><li>Explain MVC in a backend API.</li></ol>
+        <h4>Practice task</h4><p class="task">Refactor a route that has raw SQL inside it: move the SQL into a UserRepository and make the route use only the repository.</p>
+      </div>
+    </article></div>
+  </section>
+  <section class="day" id="day-13" data-day="13">
+    <div class="day-head">
+      <div><span class="day-label">Day 13 &middot; 15 Dec 2026</span>
+      <h2>DevOps &amp; Deployment</h2>
+      <p class="day-focus">Docker, CI/CD, Nginx, logging and monitoring.</p></div>
+      <div class="day-progress"><span id="day-13-count">0/3 done</span></div>
+    </div>
+    <div class="schedule"><h3>Today's schedule — 14-15 hours</h3><div class="sched-row"><span class="sched-name">Morning Theory</span><span class="sched-hrs">4 hrs</span><span class="sched-desc">Read the topic, understand the idea + real-life example.</span></div><div class="sched-row"><span class="sched-name">Afternoon Coding</span><span class="sched-hrs">5 hrs</span><span class="sched-desc">Type every code snippet yourself, then do the practice task.</span></div><div class="sched-row"><span class="sched-name">Evening Interview Qs</span><span class="sched-hrs">3 hrs</span><span class="sched-desc">Answer all interview questions out loud, without looking.</span></div><div class="sched-row"><span class="sched-name">Night Revision</span><span class="sched-hrs">2-3 hrs</span><span class="sched-desc">Re-do the day's checkboxes, write your own notes, plan tomorrow.</span></div></div>
+    <div class="topics">
+    <article class="topic" data-title="docker &amp; docker compose" data-day="13" id="topic-37">
+      <div class="topic-head">
+        <label class="check-wrap"><input type="checkbox" class="topic-check" data-id="37" aria-label="Mark topic 37 complete"><span class="checkmark"></span></label>
+        <button class="topic-toggle" aria-expanded="false">
+          <span class="topic-num">37</span>
+          <span class="topic-title">Docker &amp; Docker Compose</span>
+          <span class="tag medium">Medium</span>
+          <span class="chev">&#9662;</span>
+        </button>
+      </div>
+      <div class="topic-body" hidden>
+        <h4>Simple explanation</h4><p>Docker packages your app with everything it needs (Node version, libraries, settings) into a container — a light, portable box that runs the same on your laptop and on the server. A Dockerfile is the recipe for the box. Docker Compose starts several boxes together (app + database + Redis) with one command.</p>
+        <h4>Real-life example</h4><p class="example">Tiffin box: the code is the food, Docker is the sealed tiffin — it tastes the same at home, in the office, or on a train, because everything travels together in the box.</p>
+        <h4>Code — Dockerfile</h4>
+        <pre><code># Dockerfile
+FROM node:20-alpine
+WORKDIR /app
+COPY package*.json ./
+RUN npm ci --only=production
+COPY . .
+EXPOSE 3000
+CMD [&quot;node&quot;, &quot;index.js&quot;]
+
+# docker-compose.yml runs app + db together:
+# services:
+#   api: { build: ., ports: [&quot;3000:3000&quot;], depends_on: [db] }
+#   db:  { image: postgres:16, environment: { POSTGRES_PASSWORD: secret } }
+# run: docker compose up</code></pre>
+        <h4>Interview questions</h4><ol><li>What is the difference between an image and a container?</li><li>Why use Docker instead of installing Node directly on the server?</li><li>What does docker compose do?</li></ol>
+        <h4>Practice task</h4><p class="task">Dockerise a small Express app: write the Dockerfile, build the image, run it, and open the app on localhost:3000.</p>
+      </div>
+    </article>
+    <article class="topic" data-title="ci/cd, github actions &amp; env config" data-day="13" id="topic-38">
+      <div class="topic-head">
+        <label class="check-wrap"><input type="checkbox" class="topic-check" data-id="38" aria-label="Mark topic 38 complete"><span class="checkmark"></span></label>
+        <button class="topic-toggle" aria-expanded="false">
+          <span class="topic-num">38</span>
+          <span class="topic-title">CI/CD, GitHub Actions &amp; Env Config</span>
+          <span class="tag medium">Medium</span>
+          <span class="chev">&#9662;</span>
+        </button>
+      </div>
+      <div class="topic-body" hidden>
+        <h4>Simple explanation</h4><p>CI/CD automates the boring, error-prone steps: every push runs tests (CI), and if they pass, the code deploys automatically (CD). GitHub Actions is CI/CD built into GitHub — you describe steps in a YAML file and GitHub runs them. Environment variables keep secrets (API keys, DB passwords) out of code — they are set on the server, never committed.</p>
+        <h4>Real-life example</h4><p class="example">Factory assembly line: every time a part (commit) arrives, machines test it automatically; if it passes, it moves to packing (deploy) with no human touching it. Secrets are the factory keys — kept in the manager&#x27;s pocket, never taped to the wall.</p>
+        <h4>Code — YAML</h4>
+        <pre><code># .github/workflows/deploy.yml
+name: CI
+on: [push]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: npm ci
+      - run: npm test
+# env config: never commit .env —
+// const dbPass = process.env.DB_PASSWORD;
+// .env.example lists keys with fake values for teammates</code></pre>
+        <h4>Interview questions</h4><ol><li>What is the difference between CI and CD?</li><li>Why must secrets never be committed to git?</li><li>What is a .env file and what is .env.example?</li></ol>
+        <h4>Practice task</h4><p class="task">Write a GitHub Actions workflow that runs npm test on every push, and create a .env.example for your project.</p>
+      </div>
+    </article>
+    <article class="topic" data-title="nginx, logging &amp; monitoring" data-day="13" id="topic-39">
+      <div class="topic-head">
+        <label class="check-wrap"><input type="checkbox" class="topic-check" data-id="39" aria-label="Mark topic 39 complete"><span class="checkmark"></span></label>
+        <button class="topic-toggle" aria-expanded="false">
+          <span class="topic-num">39</span>
+          <span class="topic-title">Nginx, Logging &amp; Monitoring</span>
+          <span class="tag medium">Medium</span>
+          <span class="chev">&#9662;</span>
+        </button>
+      </div>
+      <div class="topic-body" hidden>
+        <h4>Simple explanation</h4><p>Nginx sits in front of your app as a reverse proxy: it takes requests from the internet, serves static files fast, and forwards API calls to your Node/Java app (which stays hidden). Logging records events in a structured way; monitoring (health checks, uptime, error alerts) tells you the moment something breaks — before users complain.</p>
+        <h4>Real-life example</h4><p class="example">Reception desk: visitors (requests) meet the receptionist (Nginx) first, who directs them to the right office (app) and never lets them wander into the server room. The logbook records every visitor.</p>
+        <h4>Code — Nginx</h4>
+        <pre><code># /etc/nginx/sites-available/app
+server {
+  listen 80;
+  server_name myapp.com;
+  location / {
+    proxy_pass http://localhost:3000;   # forward to Node app
+    proxy_set_header Host $host;
+  }
+  location /static/ {
+    root /var/www/app;                  # Nginx serves files directly
+  }
+}
+# logging (structured JSON, one line per event):
+# {&quot;level&quot;:&quot;info&quot;,&quot;route&quot;:&quot;/login&quot;,&quot;ms&quot;:42,&quot;status&quot;:200}
+# monitoring: /health endpoint + uptime check every 1 min</code></pre>
+        <h4>Interview questions</h4><ol><li>What is a reverse proxy and why use Nginx in front of Node?</li><li>What should a good log line contain?</li><li>How do you know your production app is down before users tell you?</li></ol>
+        <h4>Practice task</h4><p class="task">Write an Nginx config that proxies myapp.com to a Node app on port 3000, and add a /health route that returns uptime.</p>
+      </div>
+    </article></div>
+  </section>
+  <section class="day" id="day-14" data-day="14">
+    <div class="day-head">
+      <div><span class="day-label">Day 14 &middot; 16 Dec 2026</span>
+      <h2>System Design &amp; Interview</h2>
+      <p class="day-focus">Load balancers, caching, design problems and mock interview.</p></div>
+      <div class="day-progress"><span id="day-14-count">0/5 done</span></div>
+    </div>
+    <div class="schedule"><h3>Today's schedule — 14-15 hours</h3><div class="sched-row"><span class="sched-name">Morning Theory</span><span class="sched-hrs">4 hrs</span><span class="sched-desc">Read the topic, understand the idea + real-life example.</span></div><div class="sched-row"><span class="sched-name">Afternoon Coding</span><span class="sched-hrs">5 hrs</span><span class="sched-desc">Type every code snippet yourself, then do the practice task.</span></div><div class="sched-row"><span class="sched-name">Evening Interview Qs</span><span class="sched-hrs">3 hrs</span><span class="sched-desc">Answer all interview questions out loud, without looking.</span></div><div class="sched-row"><span class="sched-name">Night Revision</span><span class="sched-hrs">2-3 hrs</span><span class="sched-desc">Re-do the day's checkboxes, write your own notes, plan tomorrow.</span></div></div>
+    <div class="topics">
+    <article class="topic" data-title="system design basics - load balancer, cdn" data-day="14" id="topic-40">
+      <div class="topic-head">
+        <label class="check-wrap"><input type="checkbox" class="topic-check" data-id="40" aria-label="Mark topic 40 complete"><span class="checkmark"></span></label>
+        <button class="topic-toggle" aria-expanded="false">
+          <span class="topic-num">40</span>
+          <span class="topic-title">System Design Basics - Load Balancer, CDN</span>
+          <span class="tag hard">Hard</span>
+          <span class="chev">&#9662;</span>
+        </button>
+      </div>
+      <div class="topic-body" hidden>
+        <h4>Simple explanation</h4><p>System design is planning how an app handles real traffic. A load balancer spreads requests across several servers so no one server is overloaded. A CDN copies static files (images, CSS, JS) to servers near users worldwide, so a user in Delhi downloads from Delhi, not from a server in the US.</p>
+        <h4>Real-life example</h4><p class="example">Toll plaza: one booth (one server) makes a huge queue; ten booths (load balancer + many servers) let traffic flow. A CDN is opening a local branch of your shop in every city instead of one shop for the whole country.</p>
+        <h4>Code — JavaScript</h4>
+        <pre><code>// Load balancer idea: requests -&gt; LB -&gt; server1 / server2 / server3
+// Health checks remove dead servers from rotation automatically.
+// CDN: static files served from edge locations near the user.
+// Rule: stateless servers scale (no data stored on the server itself),
+// state lives in the DB / Redis, so any server can handle any request.
+
+// Keep the API stateless: no in-memory sessions on one server,
+// use Redis sessions or JWT so the LB can send the next request
+// to a different server safely.</code></pre>
+        <h4>Interview questions</h4><ol><li>What does a load balancer do?</li><li>What is a CDN and what kind of content belongs on it?</li><li>Why must servers behind a load balancer be stateless?</li></ol>
+        <h4>Practice task</h4><p class="task">Draw a diagram for a news website handling 1 lakh users/day: CDN, load balancer, 2 app servers, 1 database, Redis — and label each part&#x27;s job.</p>
+      </div>
+    </article>
+    <article class="topic" data-title="caching strategies &amp; database scaling" data-day="14" id="topic-41">
+      <div class="topic-head">
+        <label class="check-wrap"><input type="checkbox" class="topic-check" data-id="41" aria-label="Mark topic 41 complete"><span class="checkmark"></span></label>
+        <button class="topic-toggle" aria-expanded="false">
+          <span class="topic-num">41</span>
+          <span class="topic-title">Caching Strategies &amp; Database Scaling</span>
+          <span class="tag hard">Hard</span>
+          <span class="chev">&#9662;</span>
+        </button>
+      </div>
+      <div class="topic-body" hidden>
+        <h4>Simple explanation</h4><p>Caching strategies decide where data lives and when it expires: cache-aside (app checks cache, falls back to DB), write-through (write to cache and DB together), and TTL expiry so old data disappears. Database scaling: read replicas take read traffic off the main DB, sharding splits data across many databases, and vertical scaling buys a bigger machine first.</p>
+        <h4>Real-life example</h4><p class="example">Fridge vs market: cache-aside is checking the fridge first, going to the market only if empty. Read replicas are opening more shop counters for the same stock; sharding is splitting the stock across several shops by city.</p>
+        <h4>Code — JavaScript</h4>
+        <pre><code>// Cache-aside with TTL (Redis):
+const hit = await redis.get(&quot;products:all&quot;);
+if (hit) return JSON.parse(hit);
+const rows = await db.query(&quot;SELECT * FROM products&quot;);
+await redis.set(&quot;products:all&quot;, JSON.stringify(rows), { EX: 60 });
+
+// DB scaling ladder:
+// 1. add indexes + fix slow queries
+// 2. vertical scaling (bigger machine)
+// 3. read replicas (reads go to replicas, writes to primary)
+// 4. sharding (split by user_id range / hash)
+// 5. denormalise hot read paths</code></pre>
+        <h4>Interview questions</h4><ol><li>Explain cache-aside vs write-through.</li><li>What is a read replica?</li><li>When do you shard a database?</li></ol>
+        <h4>Practice task</h4><p class="task">For a products list read 1000x more than written, design the caching + read-replica setup and state the TTL you would choose and why.</p>
+      </div>
+    </article>
+    <article class="topic" data-title="designing url shortener / chat app" data-day="14" id="topic-42">
+      <div class="topic-head">
+        <label class="check-wrap"><input type="checkbox" class="topic-check" data-id="42" aria-label="Mark topic 42 complete"><span class="checkmark"></span></label>
+        <button class="topic-toggle" aria-expanded="false">
+          <span class="topic-num">42</span>
+          <span class="topic-title">Designing URL Shortener / Chat App</span>
+          <span class="tag hard">Hard</span>
+          <span class="chev">&#9662;</span>
+        </button>
+      </div>
+      <div class="topic-body" hidden>
+        <h4>Simple explanation</h4><p>Interviewers ask you to design a real system in 30-45 minutes. For a URL shortener: a short code (base62 of an id or a hash), a table mapping code to long URL, a redirect endpoint, and Redis for hot links. For a chat app: WebSockets for live messages, a messages table, rooms/channels, and a queue for sending notifications.</p>
+        <h4>Real-life example</h4><p class="example">Designing a house on paper first: you list the rooms (features), the doors (APIs), the plumbing (data flow) and the load (how many people) before laying a single brick.</p>
+        <h4>Code — JavaScript</h4>
+        <pre><code>// URL shortener core:
+// POST /shorten { url } -&gt; { short: &quot;abc123&quot; }
+// GET /abc123 -&gt; 302 redirect to long URL
+// code = base62(id) — id 125 -&gt; &quot;cb&quot; (short, unique, reversible)
+// table: short_codes (code PK, long_url, clicks, created_at)
+// hot codes in Redis: GET code -&gt; URL in &lt;1ms
+
+// Chat app core:
+// WebSocket room per conversation; message saved to DB,
+// then broadcast to room; offline users get it from DB on login;
+// push notifications via a queue worker.</code></pre>
+        <h4>Interview questions</h4><ol><li>How do you generate short codes without collisions?</li><li>How would you design a chat app for 1 million users?</li><li>How do you estimate storage for a URL shortener?</li></ol>
+        <h4>Practice task</h4><p class="task">Design a URL shortener end-to-end on paper: APIs, database tables, short-code generation, and how you handle 10k redirects per second.</p>
+      </div>
+    </article>
+    <article class="topic" data-title="hr + technical interview prep" data-day="14" id="topic-43">
+      <div class="topic-head">
+        <label class="check-wrap"><input type="checkbox" class="topic-check" data-id="43" aria-label="Mark topic 43 complete"><span class="checkmark"></span></label>
+        <button class="topic-toggle" aria-expanded="false">
+          <span class="topic-num">43</span>
+          <span class="topic-title">HR + Technical Interview Prep</span>
+          <span class="tag easy">Easy</span>
+          <span class="chev">&#9662;</span>
+        </button>
+      </div>
+      <div class="topic-body" hidden>
+        <h4>Simple explanation</h4><p>Technical interviews test what you can build and explain; HR rounds test who you are. Prepare both: a 1-minute introduction (who you are, what you built, what you want), 3 projects you can explain deeply (problem, your role, tech, result), honest answers for gaps (&#x27;I took 3 months to upskill in backend&#x27;), and questions to ask them (team, growth, stack).</p>
+        <h4>Real-life example</h4><p class="example">Cricket match: the technical round is your batting (skills), the HR round is the post-match interview — both matter, and you prepare lines for both before the match, not on the field.</p>
+        <h4>Code — JavaScript</h4>
+        <pre><code>// 1-minute intro template:
+// &quot;I am Vishal, a full-stack developer from India.
+//  I have built MERN and Next.js apps for clients —
+//  ecommerce, hotel booking and legal consultation sites.
+//  In the last weeks I went deep on backend: Node, Express,
+//  databases, auth and system design. I am looking for a
+//  backend role where I can grow towards AI engineering.&quot;
+
+// STAR method for HR stories:
+// Situation -&gt; Task -&gt; Action -&gt; Result (with numbers)</code></pre>
+        <h4>Interview questions</h4><ol><li>Tell me about yourself — how do you structure it?</li><li>What do you say about a career gap?</li><li>What questions should you ask the interviewer?</li></ol>
+        <h4>Practice task</h4><p class="task">Write your 1-minute intro, list 3 projects with problem/role/tech/result, and prepare 2 honest answers for &#x27;why should we hire you?&#x27;.</p>
+      </div>
+    </article>
+    <article class="topic" data-title="mock interview &amp; final revision plan" data-day="14" id="topic-44">
+      <div class="topic-head">
+        <label class="check-wrap"><input type="checkbox" class="topic-check" data-id="44" aria-label="Mark topic 44 complete"><span class="checkmark"></span></label>
+        <button class="topic-toggle" aria-expanded="false">
+          <span class="topic-num">44</span>
+          <span class="topic-title">Mock Interview &amp; Final Revision Plan</span>
+          <span class="tag easy">Easy</span>
+          <span class="chev">&#9662;</span>
+        </button>
+      </div>
+      <div class="topic-body" hidden>
+        <h4>Simple explanation</h4><p>The last day is for proof, not new learning. Do a full mock interview: 30 minutes of technical questions out loud, 30 minutes of live coding (build a small API from scratch), then review every topic checklist and re-do the ones you could not explain. Keep a one-page revision sheet of formulas and commands you forget most.</p>
+        <h4>Real-life example</h4><p class="example">Exam eve: you do not open a new chapter the night before — you solve last year&#x27;s paper, check the answers, and sleep on time. Confidence comes from the mock, not from more notes.</p>
+        <h4>Code — JavaScript</h4>
+        <pre><code>// Final-day checklist:
+// [ ] Explain event loop, JWT, ACID, indexing out loud
+// [ ] Build a CRUD API + auth in 60 minutes, from memory
+// [ ] 20 rapid-fire questions (5 per area: JS, Node, DB, System Design)
+// [ ] Re-read your one-page revision sheet
+// [ ] Sleep 7 hours — a tired brain fails interviews
+// [ ] Resume updated, 3 projects demo-ready, GitHub clean
+
+// Your one-page sheet: keep the 10 commands + 10 definitions
+// you personally forget most. Rewrite it from memory first.</code></pre>
+        <h4>Interview questions</h4><ol><li>How do you revise in the last 24 hours before an interview?</li><li>What should a one-page revision sheet contain?</li><li>Why is a mock interview more useful than re-reading notes?</li></ol>
+        <h4>Practice task</h4><p class="task">Do a 60-minute mock: build a notes API (CRUD + JWT login) from memory, then explain 5 random topics from this platform out loud to a friend or to yourself.</p>
+      </div>
+    </article></div>
+  </section>
+  </main>
+</div>
+<footer>Backend Revision Platform &middot; Built for Vishal &middot; 3 Dec – 16 Dec 2026 &middot; 44 topics &middot; Next: frontend, then AI — after backend is solid.</footer>
+<script>
+const KEY='brp-progress-v1';
+const boxes=[...document.querySelectorAll('.topic-check')];
+function load(){try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){return[]}}
+function save(v){localStorage.setItem(KEY,JSON.stringify(v))}
+let done=new Set(load());
+function render(){
+  boxes.forEach(b=>{
+    const on=done.has(+b.dataset.id);
+    b.checked=on;
+    b.closest('.topic').classList.toggle('done',on);
+  });
+  const pct=Math.round(done.size/44*100);
+  document.getElementById('bar').style.width=pct+'%';
+  document.getElementById('pct').textContent=pct+'%';
+  document.getElementById('count').textContent=done.size+' / 44 topics done';
+  for(let d=1;d<=14;d++){
+    const dayBoxes=boxes.filter(b=>+b.closest('.day').dataset.day===d);
+    const c=dayBoxes.filter(b=>b.checked).length;
+    const el=document.getElementById('day-'+d+'-count');
+    if(el) el.textContent=c+'/'+dayBoxes.length+' done';
+  }
+}
+boxes.forEach(b=>b.addEventListener('change',()=>{
+  const id=+b.dataset.id;
+  b.checked?done.add(id):done.delete(id);
+  save([...done]); render();
+}));
+document.getElementById('reset').addEventListener('click',()=>{
+  if(confirm('Reset all progress?')){done=new Set();save([]);render();}
+});
+document.querySelectorAll('.topic-toggle').forEach(btn=>btn.addEventListener('click',()=>{
+  const t=btn.closest('.topic'), body=t.querySelector('.topic-body');
+  const open=t.classList.toggle('open');
+  body.hidden=!open; btn.setAttribute('aria-expanded',open);
+}));
+const search=document.getElementById('search');
+search.addEventListener('input',()=>{
+  const q=search.value.trim().toLowerCase(); let visible=0;
+  document.querySelectorAll('.topic').forEach(t=>{
+    const hit=!q||t.dataset.title.includes(q);
+    t.style.display=hit?'':'none'; if(hit)visible++;
+  });
+  document.querySelectorAll('.day').forEach(d=>{
+    const any=[...d.querySelectorAll('.topic')].some(t=>t.style.display!=='none');
+    d.style.display=any?'':'none';
+  });
+  document.getElementById('no-results').style.display=visible?'none':'block';
+});
+function countdown(){
+  const end=new Date('2026-12-31T23:59:59+05:30').getTime();
+  const diff=Math.max(0,end-Date.now());
+  const d=Math.floor(diff/864e5), h=Math.floor(diff/36e5)%24, m=Math.floor(diff/6e4)%60, s=Math.floor(diff/1e3)%60;
+  document.getElementById('cd-d').textContent=d;
+  document.getElementById('cd-h').textContent=String(h).padStart(2,'0');
+  document.getElementById('cd-m').textContent=String(m).padStart(2,'0');
+  document.getElementById('cd-s').textContent=String(s).padStart(2,'0');
+}
+countdown(); setInterval(countdown,1000);
+render();
+</script>
+</body>
+</html>
