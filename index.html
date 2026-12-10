@@ -6,21 +6,27 @@
 <title>Backend Revision Platform — 14 Days, 44 Topics</title>
 <meta name="description" content="Backend-only revision platform: 14 days, 44 topics, Java + TypeScript + Node.js. Job by 31 Dec 2026.">
 <style>
-:root{--bg:#F8F7F4;--card:#fff;--ink:#0A1C30;--muted:#5b6b7c;--orange:#F59E0B;--orange2:#FF5A1F;--line:#e7e2d9;--green:#16A34A;--red:#DC2626}
+:root{--bg:#FFFFFF;--card:#fff;--ink:#0A1C30;--muted:#5b6b7c;--orange:#F59E0B;--orange2:#FF5A1F;--line:#e7e2d9;--green:#16A34A;--red:#DC2626}
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
 a{color:#b45309}
-header{background:var(--ink);color:#fff;padding:28px 20px 22px}
-.header-inner{max-width:1180px;margin:0 auto}
-header h1{font-size:30px;letter-spacing:-.5px}
+button{font-family:inherit}
+/* Slim sticky top header */
+header{position:sticky;top:0;z-index:40;background:var(--ink);color:#fff;padding:10px 20px;box-shadow:0 2px 12px rgba(10,28,48,.25)}
+.header-inner{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.brand{flex:1;min-width:220px}
+header h1{font-size:21px;letter-spacing:-.5px;line-height:1.2}
 header h1 span{color:var(--orange)}
-header p.sub{color:#c7d2de;margin-top:6px}
-.countdown{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
-.cd{background:#12294a;border:1px solid #24405f;border-radius:10px;padding:8px 14px;text-align:center;min-width:78px}
-.cd b{display:block;font-size:22px;color:var(--orange)}
-.cd span{font-size:11px;color:#9fb0c3;text-transform:uppercase;letter-spacing:.5px}
-.layout{max-width:1180px;margin:0 auto;display:flex;gap:24px;padding:22px 20px 60px;align-items:flex-start}
-aside{position:sticky;top:16px;width:230px;flex-shrink:0}
+header p.sub{color:#c7d2de;margin-top:2px;font-size:13px}
+.countdown{display:flex;gap:8px;flex-wrap:wrap}
+.cd{background:#12294a;border:1px solid #24405f;border-radius:10px;padding:6px 12px;text-align:center;min-width:66px}
+.cd b{display:block;font-size:19px;color:var(--orange);line-height:1.15}
+.cd span{font-size:10px;color:#9fb0c3;text-transform:uppercase;letter-spacing:.5px}
+.menu-btn{display:none;background:#12294a;border:1px solid #24405f;color:#fff;border-radius:10px;padding:8px 12px;font-size:16px;cursor:pointer}
+.overlay{display:none;position:fixed;inset:0;background:rgba(10,28,48,.45);z-index:45}
+/* Layout: sticky left sidebar + centred single-column main */
+.layout{max-width:1240px;margin:0 auto;display:flex;gap:24px;padding:22px 20px 60px;align-items:flex-start}
+aside{position:sticky;top:76px;width:288px;flex-shrink:0;max-height:calc(100vh - 96px);overflow-y:auto;padding-right:4px;scrollbar-width:thin}
 .search{width:100%;padding:11px 14px;border:1px solid var(--line);border-radius:10px;font-size:15px;background:#fff;margin-bottom:12px}
 .progress-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:12px}
 .progress-top{display:flex;justify-content:space-between;align-items:baseline}
@@ -30,18 +36,37 @@ aside{position:sticky;top:16px;width:230px;flex-shrink:0}
 .progress-card small{color:var(--muted)}
 .reset-btn{margin-top:10px;width:100%;padding:8px;border:1px solid var(--line);background:#fff;border-radius:8px;cursor:pointer;color:var(--muted)}
 .reset-btn:hover{border-color:var(--red);color:var(--red)}
-.day-nav{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px}
-.day-nav h3{font-size:12px;text-transform:uppercase;letter-spacing:1px;color:var(--muted);padding:6px 8px}
-.day-nav a{display:flex;justify-content:space-between;text-decoration:none;color:var(--ink);padding:8px 10px;border-radius:8px;font-size:14px}
-.day-nav a:hover{background:#FFF7E6}
-.day-nav a .d{font-weight:700;color:#b45309}
-main{flex:1;min-width:0}
+.day-nav{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px}
+.day-nav h3{font-size:12px;text-transform:uppercase;letter-spacing:1px;color:var(--muted);padding:8px 10px 4px}
+.day-group{border-bottom:1px solid var(--line)}
+.day-group:last-child{border-bottom:0}
+.day-btn{width:100%;display:flex;justify-content:space-between;align-items:center;gap:8px;background:none;border:0;cursor:pointer;text-align:left;padding:9px 10px;border-radius:8px;font-size:14px;color:var(--ink)}
+.day-btn:hover{background:#FFF7E6}
+.day-btn.active{background:#FFF7E6;box-shadow:inset 3px 0 0 var(--orange)}
+.day-btn .d{font-weight:700;color:#b45309;white-space:nowrap}
+.day-btn .nav-count{font-size:12px;color:var(--muted);white-space:nowrap}
+.day-btn .caret{color:var(--muted);transition:transform .2s;flex-shrink:0}
+.day-group.open .day-btn .caret{transform:rotate(180deg)}
+.day-topics{display:none;padding:2px 4px 8px}
+.day-group.open .day-topics{display:block}
+.nav-topic{width:100%;display:flex;align-items:center;gap:8px;background:none;border:0;cursor:pointer;text-align:left;padding:7px 10px 7px 12px;border-radius:8px;font-size:13.5px;color:#24344a}
+.nav-topic:hover{background:#FFF7E6}
+.nav-topic.active{background:#0A1C30;color:#fff}
+.nav-topic.active .nt-num{background:var(--orange);color:#0A1C30}
+.nav-topic.done .nt-title{text-decoration:line-through;color:var(--muted)}
+.nav-topic.active.done .nt-title{color:#c7d2de}
+.nt-num{background:#eef1f4;color:var(--ink);font-size:11px;font-weight:700;border-radius:7px;padding:2px 7px;flex-shrink:0}
+.nt-title{flex:1;line-height:1.35}
+.nt-check{color:var(--green);font-weight:700;flex-shrink:0;visibility:hidden}
+.nav-topic.done .nt-check{visibility:visible}
+.nav-topic.active .nt-check{color:#7ee2a0}
+main{flex:1;min-width:0;max-width:820px;margin:0 auto;width:100%}
 .intro{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-bottom:20px}
 .intro h2{font-size:19px;margin-bottom:6px}
 .intro p{color:var(--muted);font-size:15px}
 .intro .rules{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 .pill{background:#FFF7E6;border:1px solid #f5d9a0;color:#92400e;border-radius:99px;padding:5px 12px;font-size:13px}
-.day{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:22px;scroll-margin-top:16px}
+.day{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:22px;scroll-margin-top:90px}
 .day-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap}
 .day-label{font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#b45309}
 .day h2{font-size:21px;margin:2px 0}
@@ -58,7 +83,7 @@ main{flex:1;min-width:0}
 .topic-head{display:flex;align-items:center;gap:4px;padding:4px 6px}
 .check-wrap{display:flex;align-items:center;padding:8px;cursor:pointer}
 .topic-check{width:20px;height:20px;accent-color:var(--green);cursor:pointer}
-.topic-toggle{flex:1;display:flex;align-items:center;gap:10px;background:none;border:0;cursor:pointer;text-align:left;padding:10px 8px;font-size:15px;color:var(--ink);font-family:inherit}
+.topic-toggle{flex:1;display:flex;align-items:center;gap:10px;background:none;border:0;cursor:pointer;text-align:left;padding:10px 8px;font-size:15px;color:var(--ink)}
 .topic-num{background:var(--ink);color:#fff;font-size:12px;font-weight:700;border-radius:8px;padding:3px 8px;flex-shrink:0}
 .topic-title{flex:1;font-weight:600}
 .topic.done .topic-title{text-decoration:line-through;color:var(--muted)}
@@ -90,29 +115,83 @@ pre code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
 .fixed-tasks h3{font-size:14px;margin-bottom:8px}
 .fixed-tasks ol{padding-left:20px;font-size:14px}
 .fixed-tasks li{margin:4px 0}
-footer{max-width:1180px;margin:0 auto;padding:0 20px 40px;color:var(--muted);font-size:13px;text-align:center}
+footer{max-width:1240px;margin:0 auto;padding:0 20px 40px;color:var(--muted);font-size:13px;text-align:center}
+/* LearnSystem-style lesson rows: title + short tagline + time, lots of white space */
+.topic-main{flex:1;display:flex;flex-direction:column;gap:1px;min-width:0}
+.topic-tagline{font-size:13px;color:var(--muted);font-weight:400;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+.topic-meta{font-size:12px;font-weight:700;color:#b45309;white-space:nowrap;flex-shrink:0}
+.day-meta{color:var(--muted);font-size:13px;margin-top:2px}
+.day-meta b{color:var(--ink)}
+main{max-width:780px}
+.day{box-shadow:0 1px 3px rgba(10,28,48,.06)}
+.topic-body{line-height:1.7}
+.topic-bar{box-shadow:0 1px 3px rgba(10,28,48,.06)}
+/* Single-topic view: only the active day + active topic are visible */
+.topic-bar{display:none;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin-bottom:16px}
+.topic-bar .crumb{font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#b45309}
+.topic-bar h2{font-size:20px;margin:2px 0 10px;line-height:1.3}
+.topic-bar .bar-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.topic-bar .pos{color:var(--muted);font-size:13px;margin-left:auto}
+.nav-btn{background:#fff;border:1px solid var(--line);border-radius:9px;padding:8px 14px;font-size:14px;cursor:pointer;color:var(--ink)}
+.nav-btn:hover{border-color:var(--orange);background:#FFF7E6}
+.nav-btn.primary{background:var(--ink);color:#fff;border-color:var(--ink)}
+.nav-btn.primary:hover{background:#12294a}
+.nav-btn:disabled{opacity:.4;cursor:default}
+body.single-mode .topic-bar{display:block}
+body.single-mode .intro{display:none}
+body.single-mode .day{display:none}
+body.single-mode .day.active-day{display:block}
+body.single-mode .day.active-day .schedule,body.single-mode .day.active-day .fixed-tasks,body.single-mode .day.active-day .day-head{display:none}
+body.single-mode .topic{display:none}
+body.single-mode .topic.active-topic{display:block;border:0;border-radius:0;margin-bottom:0}
+body.single-mode .topic.active-topic .topic-head{display:none}
+body.single-mode .topic.active-topic .topic-body{display:block;padding:4px 22px 20px;border-top:0}
+body.single-mode .day.active-day{padding:4px 20px 20px}
+.more-topics{display:none;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-top:18px}
+.more-topics h3{font-size:14px;margin-bottom:10px}
+.more-topics .chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip-btn{background:#fff;border:1px solid var(--line);border-radius:99px;padding:7px 13px;font-size:13px;cursor:pointer;color:var(--ink)}
+.chip-btn:hover{border-color:var(--orange);background:#FFF7E6}
+.chip-btn.active{background:var(--ink);color:#fff;border-color:var(--ink)}
+body.single-mode .more-topics{display:block}
+/* Day mode: show only the selected day */
+body.day-mode .day{display:none}
+body.day-mode .day.active-day{display:block}
+body.day-mode .topic-bar{display:none}
+body.day-mode .more-topics{display:none}
 @media(max-width:820px){
-  .layout{flex-direction:column}
-  aside{position:static;width:100%}
-  .day-nav{display:grid;grid-template-columns:1fr 1fr;gap:2px}
-  header h1{font-size:24px}
+  .layout{flex-direction:column;padding:16px 14px 50px}
+  .menu-btn{display:block}
+  header h1{font-size:19px}
+  header p.sub{font-size:12px}
+  .countdown{width:100%}
+  .cd{min-width:60px;padding:5px 8px;flex:1}
+  .cd b{font-size:17px}
+  aside{position:fixed;top:0;left:0;bottom:0;width:min(320px,86vw);max-height:none;z-index:50;background:var(--bg);padding:14px;overflow-y:auto;transform:translateX(-105%);transition:transform .25s;box-shadow:4px 0 24px rgba(10,28,48,.2)}
+  body.nav-open aside{transform:translateX(0)}
+  body.nav-open .overlay{display:block}
+  main{max-width:100%}
   .sched-row{grid-template-columns:110px 55px 1fr}
   .topic-body{padding-left:16px;padding-right:14px}
+  body.single-mode .topic.active-topic .topic-body{padding-left:14px;padding-right:14px}
+  body.single-mode .day.active-day{padding:4px 12px 16px}
+  .topic-bar .pos{margin-left:0;width:100%}
 }
 @media(max-width:430px){
-  .day-nav{grid-template-columns:1fr}
   .sched-row{grid-template-columns:1fr;gap:2px}
   .sched-hrs{font-size:13px}
-  .cd{min-width:64px;padding:6px 8px}
-  .cd b{font-size:18px}
+  .topic-bar h2{font-size:18px}
 }
 </style>
 </head>
 <body>
 <header>
   <div class="header-inner">
-    <h1>Backend Revision <span>Platform</span></h1>
-    <p class="sub">Backend only &middot; 14 days &middot; 44 topics &middot; Java + TypeScript + Node.js &middot; Job by 31 Dec 2026</p>
+    <button class="menu-btn" id="menu-btn" type="button" aria-label="Open navigation">&#9776;</button>
+    <div class="brand">
+      <h1>Backend Revision <span>Platform</span></h1>
+      <p class="sub">Backend only &middot; 14 days &middot; 44 topics &middot; Java + TypeScript + Node.js</p>
+    </div>
     <div class="countdown" aria-label="Countdown to 31 December 2026">
       <div class="cd"><b id="cd-d">0</b><span>Days</span></div>
       <div class="cd"><b id="cd-h">00</b><span>Hours</span></div>
@@ -122,6 +201,7 @@ footer{max-width:1180px;margin:0 auto;padding:0 20px 40px;color:var(--muted);fon
     </div>
   </div>
 </header>
+<div class="overlay" id="overlay"></div>
 <div class="layout">
   <aside>
     <input id="search" class="search" type="search" placeholder="Search a topic — try JWT, Redis, Docker..." aria-label="Search topics">
@@ -133,7 +213,7 @@ footer{max-width:1180px;margin:0 auto;padding:0 20px 40px;color:var(--muted);fon
     </div>
     <nav class="day-nav" aria-label="14 day plan">
       <h3>14-day plan</h3>
-      <a href="#day-1"><span>Day 1 — JS Foundation</span><span class="d">3 Dec 2026</span></a><a href="#day-2"><span>Day 2 — JS Advanced</span><span class="d">4 Dec 2026</span></a><a href="#day-3"><span>Day 3 — TypeScript</span><span class="d">5 Dec 2026</span></a><a href="#day-4"><span>Day 4 — Node.js Core</span><span class="d">6 Dec 2026</span></a><a href="#day-5"><span>Day 5 — Express &amp; APIs</span><span class="d">7 Dec 2026</span></a><a href="#day-6"><span>Day 6 — Java Core</span><span class="d">8 Dec 2026</span></a><a href="#day-7"><span>Day 7 — Spring Boot</span><span class="d">9 Dec 2026</span></a><a href="#day-8"><span>Day 8 — Databases SQL</span><span class="d">10 Dec 2026</span></a><a href="#day-9"><span>Day 9 — NoSQL &amp; Data Modelling</span><span class="d">11 Dec 2026</span></a><a href="#day-10"><span>Day 10 — Auth &amp; Security</span><span class="d">12 Dec 2026</span></a><a href="#day-11"><span>Day 11 — Advanced Backend</span><span class="d">13 Dec 2026</span></a><a href="#day-12"><span>Day 12 — Testing &amp; Performance</span><span class="d">14 Dec 2026</span></a><a href="#day-13"><span>Day 13 — DevOps &amp; Deployment</span><span class="d">15 Dec 2026</span></a><a href="#day-14"><span>Day 14 — System Design &amp; Interview</span><span class="d">16 Dec 2026</span></a>
+      <div class="day-group" data-day="1"><button class="day-btn" type="button"><span><span class="d">Day 1</span> — JS Foundation</span><span class="nav-count" id="nav-day-1-count">0/3</span><span class="caret">&#9662;</span></button><div class="day-topics"><button class="nav-topic" type="button" data-id="1" data-title="variables, data types &amp; operators"><span class="nt-num">1</span><span class="nt-title">Variables, Data Types &amp; Operators</span><span class="nt-check">&#10003;</span></button><button class="nav-topic" type="button" data-id="2" data-title="functions, scope &amp; closures"><span class="nt-num">2</span><span class="nt-title">Functions, Scope &amp; Closures</span><span class="nt-check">&#10003;</span></button><button class="nav-topic" type="button" data-id="3" data-title="arrays, objects &amp; destructuring"><span class="nt-num">3</span><span class="nt-title">Arrays, Objects &amp; Destructuring</span><span class="nt-check">&#10003;</span></button></div></div><div class="day-group" data-day="2"><button class="day-btn" type="button"><span><span class="d">Day 2</span> — JS Advanced</span><span class="nav-count" id="nav-day-2-count">0/3</span><span class="caret">&#9662;</span></button><div class="day-topics"><button class="nav-topic" type="button" data-id="4" data-title="promises, async/await &amp; event loop"><span class="nt-num">4</span><span class="nt-title">Promises, Async/Await &amp; Event Loop</span><span class="nt-check">&#10003;</span></button><button class="nav-topic" type="button" data-id="5" data-title="es6+ - spread, modules, classes"><span class="nt-num">5</span><span class="nt-title">ES6+ - Spread, Modules, Classes</span><span class="nt-check">&#10003;</span></button><button class="nav-topic" type="button" data-id="6" data-title="error handling &amp; debugging"><span class="nt-num">6</span><span class="nt-title">Error Handling &amp; Debugging</span><span class="nt-check">&#10003;</span></button></div></div><div class="day-group" data-day="3"><button class="day-btn" type="button"><span><span class="d">Day 3</span> — TypeScript</span><span class="nav-count" id="nav-day-3-count">0/3</span><span class="caret">&#9662;</span></button><div class="day-topics"><button class="nav-topic" type="button" data-id="7" data-title="typescript basics - types &amp; interfaces"><span class="nt-num">7</span><span class="nt-title">TypeScript Basics - Types &amp; Interfaces</span><span class="nt-check">&#10003;</span></button><button class="nav-topic" type="button" data-id="8" data-title="generics, utility types &amp; enums"><span class="nt-num">8</span><span class="nt-title">Generics, Utility Types &amp; Enums</span><span class="nt-check">&#10003;</span></button><button class="nav-topic" type="button" data-id="9" data-title="typescript with node - tsconfig, strict mode"><span class="nt-num">9</span><span class="nt-title">TypeScript with Node - tsconfig, strict mode</span><span class="nt-check">&#10003;</span></button></div></div><div class="day-group" data-day="4"><button class="day-btn" type="button"><span><span class="d">Day 4</span> — Node.js Core</span><span class="nav-count" id="nav-day-4-count">0/3</span><span class="caret">&#9662;</span></button><div class="day-topics"><button class="nav-topic" type="button" data-id="10" data-title="node.js runtime, modules &amp; npm"><span class="nt-num">10</span><span class="nt-title">Node.js Runtime, Modules &amp; npm</span><span class="nt-check">&#10003;</span></button><button class="nav-topic" type="button" data-id="11" data-title="file system, streams &amp; buffers"><span class="nt-num">11</span><span class="nt-title">File System, Streams &amp; Buffers</span><span class="nt-check">&#10003;</span></button><button class="nav-topic" type="button" data-id="12" data-title="eventemitter &amp; child processes"><span class="nt-num">12</span><span class="nt-title">EventEmitter &amp; Child Processes</span><span class="nt-check">&#10003;</span></button></div></div><div class="day-group" data-day="5"><button class="day-btn" type="button"><span><span class="d">Day 5</span> — Express &amp; APIs</span><span class="nav-count" id="nav-day-5-count">0/3</span><span class="caret">&#9662;</span></button><div class="day-topics"><button class="nav-topic" type="button" data-id="13" data-title="express basics - routing &amp; middleware"><span class="nt-num">13</span><span class="nt-title">Express Basics - Routing &amp; Middleware</span><span class="nt-check">&#10003;</span></button><button class="nav-topic" type="button" data-id="14" data-title="rest api design &amp; status codes"><span class="nt-num">14</span><span class="nt-title">REST API Design &amp; Status Codes</span><span class="nt-check">&#10003;</span></button><button class="nav-topic" type="button" data-id="15" data-title="validation, error handling &amp; logging"><span class="nt-num">15</span><span class="nt-title">Validation, Error Handling &amp; Logging</span><span class="nt-check">&#10003;</span></button></div></div><div class="day-group" data-day="6"><button class="day-btn" type="button"><span><span class="d">Day 6</span> — Java Core</span><span class="nav-count" id="nav-day-6-count">0/3</span><span class="caret">&#9662;</span></button><div class="day-topics"><button class="nav-topic" type="button" data-id="16" data-title="java basics - oop, classes &amp; objects"><span class="nt-num">16</span><span class="nt-title">Java Basics - OOP, Classes &amp; Objects</span><span class="nt-check">&#10003;</span></button><button class="nav-topic" type="button" data-id="17" data-title="collections, generics &amp; streams"><span class="nt-num">17</span><span class="nt-title">Collections, Generics &amp; Streams</span><span class="nt-check">&#10003;</span></button><button class="nav-topic" type="button" data-id="18" data-title="multithreading &amp; concurrency basics"><span class="nt-num">18</span><span class="nt-title">Multithreading &amp; Concurrency Basics</span><span class="nt-check">&#10003;</span></button></div></div><div class="day-group" data-day="7"><button class="day-btn" type="button"><span><span class="d">Day 7</span> — Spring Boot</span><span class="nav-count" id="nav-day-7-count">0/3</span><span class="caret">&#9662;</span></button><div class="day-topics"><button class="nav-topic" type="button" data-id="19" data-title="spring boot basics &amp; annotations"><span class="nt-num">19</span><span class="nt-title">Spring Boot Basics &amp; Annotations</span><span class="nt-check">&#10003;</span></button><button class="nav-topic" type="button" data-id="20" data-title="spring rest, jpa &amp; hibernate"><span class="nt-num">20</span><span class="nt-title">Spring REST, JPA &amp; Hibernate</span><span class="nt-check">&#10003;</span></button><button class="nav-topic" type="button" data-id="21" data-title="spring security basics"><span class="nt-num">21</span><span class="nt-title">Spring Security Basics</span><span class="nt-check">&#10003;</span></button></div></div><div class="day-group" data-day="8"><button class="day-btn" type="button"><span><span class="d">Day 8</span> — Databases SQL</span><span class="nav-count" id="nav-day-8-count">0/3</span><span class="caret">&#9662;</span></button><div class="day-topics"><button class="nav-topic" type="button" data-id="22" data-title="sql basics - select, joins &amp; indexes"><span class="nt-num">22</span><span class="nt-title">SQL Basics - SELECT, JOINs &amp; Indexes</span><span class="nt-check">&#10003;</span></button><button class="nav-topic" type="button" data-id="23" data-title="normalization, transactions &amp; acid"><span class="nt-num">23</span><span class="nt-title">Normalization, Transactions &amp; ACID</span><span class="nt-check">&#10003;</span></button><button class="nav-topic" type="button" data-id="24" data-title="postgresql / mysql in practice"><span class="nt-num">24</span><span class="nt-title">PostgreSQL / MySQL in Practice</span><span class="nt-check">&#10003;</span></button></div></div><div class="day-group" data-day="9"><button class="day-btn" type="button"><span><span class="d">Day 9</span> — NoSQL &amp; Data Modelling</span><span class="nav-count" id="nav-day-9-count">0/3</span><span class="caret">&#9662;</span></button><div class="day-topics"><button class="nav-topic" type="button" data-id="25" data-title="mongodb - documents, aggregation"><span class="nt-num">25</span><span class="nt-title">MongoDB - Documents, Aggregation</span><span class="nt-check">&#10003;</span></button><button class="nav-topic" type="button" data-id="26" data-title="data modelling &amp; schema design"><span class="nt-num">26</span><span class="nt-title">Data Modelling &amp; Schema Design</span><span class="nt-check">&#10003;</span></button><button class="nav-topic" type="button" data-id="27" data-title="redis caching &amp; sessions"><span class="nt-num">27</span><span class="nt-title">Redis Caching &amp; Sessions</span><span class="nt-check">&#10003;</span></button></div></div><div class="day-group" data-day="10"><button class="day-btn" type="button"><span><span class="d">Day 10</span> — Auth &amp; Security</span><span class="nav-count" id="nav-day-10-count">0/3</span><span class="caret">&#9662;</span></button><div class="day-topics"><button class="nav-topic" type="button" data-id="28" data-title="jwt, oauth2 &amp; sessions"><span class="nt-num">28</span><span class="nt-title">JWT, OAuth2 &amp; Sessions</span><span class="nt-check">&#10003;</span></button><button class="nav-topic" type="button" data-id="29" data-title="password hashing, cors &amp; owasp top 10"><span class="nt-num">29</span><span class="nt-title">Password Hashing, CORS &amp; OWASP Top 10</span><span class="nt-check">&#10003;</span></button><button class="nav-topic" type="button" data-id="30" data-title="rate limiting &amp; api security"><span class="nt-num">30</span><span class="nt-title">Rate Limiting &amp; API Security</span><span class="nt-check">&#10003;</span></button></div></div><div class="day-group" data-day="11"><button class="day-btn" type="button"><span><span class="d">Day 11</span> — Advanced Backend</span><span class="nav-count" id="nav-day-11-count">0/3</span><span class="caret">&#9662;</span></button><div class="day-topics"><button class="nav-topic" type="button" data-id="31" data-title="queues - rabbitmq / bullmq basics"><span class="nt-num">31</span><span class="nt-title">Queues - RabbitMQ / BullMQ Basics</span><span class="nt-check">&#10003;</span></button><button class="nav-topic" type="button" data-id="32" data-title="websockets &amp; real-time"><span class="nt-num">32</span><span class="nt-title">WebSockets &amp; Real-time</span><span class="nt-check">&#10003;</span></button><button class="nav-topic" type="button" data-id="33" data-title="microservices basics &amp; api gateway"><span class="nt-num">33</span><span class="nt-title">Microservices Basics &amp; API Gateway</span><span class="nt-check">&#10003;</span></button></div></div><div class="day-group" data-day="12"><button class="day-btn" type="button"><span><span class="d">Day 12</span> — Testing &amp; Performance</span><span class="nav-count" id="nav-day-12-count">0/3</span><span class="caret">&#9662;</span></button><div class="day-topics"><button class="nav-topic" type="button" data-id="34" data-title="unit &amp; integration testing (jest / junit)"><span class="nt-num">34</span><span class="nt-title">Unit &amp; Integration Testing (Jest / JUnit)</span><span class="nt-check">&#10003;</span></button><button class="nav-topic" type="button" data-id="35" data-title="performance, profiling &amp; scaling"><span class="nt-num">35</span><span class="nt-title">Performance, Profiling &amp; Scaling</span><span class="nt-check">&#10003;</span></button><button class="nav-topic" type="button" data-id="36" data-title="design patterns for backend"><span class="nt-num">36</span><span class="nt-title">Design Patterns for Backend</span><span class="nt-check">&#10003;</span></button></div></div><div class="day-group" data-day="13"><button class="day-btn" type="button"><span><span class="d">Day 13</span> — DevOps &amp; Deployment</span><span class="nav-count" id="nav-day-13-count">0/3</span><span class="caret">&#9662;</span></button><div class="day-topics"><button class="nav-topic" type="button" data-id="37" data-title="docker &amp; docker compose"><span class="nt-num">37</span><span class="nt-title">Docker &amp; Docker Compose</span><span class="nt-check">&#10003;</span></button><button class="nav-topic" type="button" data-id="38" data-title="ci/cd, github actions &amp; env config"><span class="nt-num">38</span><span class="nt-title">CI/CD, GitHub Actions &amp; Env Config</span><span class="nt-check">&#10003;</span></button><button class="nav-topic" type="button" data-id="39" data-title="nginx, logging &amp; monitoring"><span class="nt-num">39</span><span class="nt-title">Nginx, Logging &amp; Monitoring</span><span class="nt-check">&#10003;</span></button></div></div><div class="day-group" data-day="14"><button class="day-btn" type="button"><span><span class="d">Day 14</span> — System Design &amp; Interview</span><span class="nav-count" id="nav-day-14-count">0/5</span><span class="caret">&#9662;</span></button><div class="day-topics"><button class="nav-topic" type="button" data-id="40" data-title="system design basics - load balancer, cdn"><span class="nt-num">40</span><span class="nt-title">System Design Basics - Load Balancer, CDN</span><span class="nt-check">&#10003;</span></button><button class="nav-topic" type="button" data-id="41" data-title="caching strategies &amp; database scaling"><span class="nt-num">41</span><span class="nt-title">Caching Strategies &amp; Database Scaling</span><span class="nt-check">&#10003;</span></button><button class="nav-topic" type="button" data-id="42" data-title="designing url shortener / chat app"><span class="nt-num">42</span><span class="nt-title">Designing URL Shortener / Chat App</span><span class="nt-check">&#10003;</span></button><button class="nav-topic" type="button" data-id="43" data-title="hr + technical interview prep"><span class="nt-num">43</span><span class="nt-title">HR + Technical Interview Prep</span><span class="nt-check">&#10003;</span></button><button class="nav-topic" type="button" data-id="44" data-title="mock interview &amp; final revision plan"><span class="nt-num">44</span><span class="nt-title">Mock Interview &amp; Final Revision Plan</span><span class="nt-check">&#10003;</span></button></div></div>
     </nav>
   </aside>
   <main>
@@ -146,13 +226,24 @@ footer{max-width:1180px;margin:0 auto;padding:0 20px 40px;color:var(--muted);fon
         <span class="pill">Rule 3: tick only when the practice task is done</span>
       </div>
     </div>
+    <div class="topic-bar" id="topic-bar">
+      <div class="crumb" id="tb-crumb">Day 1</div>
+      <h2 id="tb-title"></h2>
+      <div class="bar-row">
+        <button class="nav-btn" id="tb-back" type="button">&larr; All topics</button>
+        <button class="nav-btn" id="tb-prev" type="button">&larr; Previous</button>
+        <button class="nav-btn primary" id="tb-next" type="button">Next &rarr;</button>
+        <span class="pos" id="tb-pos"></span>
+      </div>
+    </div>
     <div class="no-results" id="no-results">No topic matches your search. Try "JWT", "Redis", "Docker" or "SQL".</div>
     
   <section class="day" id="day-1" data-day="1">
     <div class="day-head">
       <div><span class="day-label">Day 1 &middot; 3 Dec 2026</span>
       <h2>JS Foundation</h2>
-      <p class="day-focus">JavaScript core — the language every backend runs on.</p></div>
+      <p class="day-focus">JavaScript core — the language every backend runs on.</p>
+      <p class="day-meta"><b>3 topics</b> &middot; ~300 min &middot; 4&ndash;5 hours</p></div>
       <div class="day-progress"><span id="day-1-count">0/3 done</span></div>
     </div>
     <div class="schedule"><h3>Today's schedule — 4-5 hours</h3><div class="sched-row"><span class="sched-name">Morning Theory</span><span class="sched-hrs">1 hr</span><span class="sched-desc">Read the topic, understand the idea + real-life example.</span></div><div class="sched-row"><span class="sched-name">Afternoon Coding</span><span class="sched-hrs">2 hrs</span><span class="sched-desc">Type every code snippet yourself, then do the practice task.</span></div><div class="sched-row"><span class="sched-name">Evening Interview Qs</span><span class="sched-hrs">1 hr</span><span class="sched-desc">Answer all interview questions out loud, without looking.</span></div><div class="sched-row"><span class="sched-name">Night Revision</span><span class="sched-hrs">1 hr</span><span class="sched-desc">Re-do the day's checkboxes, write your own notes, plan tomorrow.</span></div></div>
@@ -163,7 +254,8 @@ footer{max-width:1180px;margin:0 auto;padding:0 20px 40px;color:var(--muted);fon
         <label class="check-wrap"><input type="checkbox" class="topic-check" data-id="1" aria-label="Mark topic 1 complete"><span class="checkmark"></span></label>
         <button class="topic-toggle" aria-expanded="false">
           <span class="topic-num">1</span>
-          <span class="topic-title">Variables, Data Types &amp; Operators</span>
+          <span class="topic-main"><span class="topic-title">Variables, Data Types &amp; Operators</span><span class="topic-tagline">A variable is a named box that stores a value.</span></span>
+          <span class="topic-meta">~100 min</span>
           <span class="tag easy">Easy</span>
           <span class="chev">&#9662;</span>
         </button>
@@ -195,7 +287,8 @@ console.log(10 % 3);     // 1</code></pre>
         <label class="check-wrap"><input type="checkbox" class="topic-check" data-id="2" aria-label="Mark topic 2 complete"><span class="checkmark"></span></label>
         <button class="topic-toggle" aria-expanded="false">
           <span class="topic-num">2</span>
-          <span class="topic-title">Functions, Scope &amp; Closures</span>
+          <span class="topic-main"><span class="topic-title">Functions, Scope &amp; Closures</span><span class="topic-tagline">A function is a reusable block of code that takes input and returns output.</span></span>
+          <span class="topic-meta">~100 min</span>
           <span class="tag easy">Easy</span>
           <span class="chev">&#9662;</span>
         </button>
@@ -230,7 +323,8 @@ console.log(c(), c()); // 1 2</code></pre>
         <label class="check-wrap"><input type="checkbox" class="topic-check" data-id="3" aria-label="Mark topic 3 complete"><span class="checkmark"></span></label>
         <button class="topic-toggle" aria-expanded="false">
           <span class="topic-num">3</span>
-          <span class="topic-title">Arrays, Objects &amp; Destructuring</span>
+          <span class="topic-main"><span class="topic-title">Arrays, Objects &amp; Destructuring</span><span class="topic-tagline">Arrays store ordered lists, objects store labelled key-value pairs.</span></span>
+          <span class="topic-meta">~100 min</span>
           <span class="tag easy">Easy</span>
           <span class="chev">&#9662;</span>
         </button>
@@ -262,7 +356,8 @@ const all = [...nums, 5];     // spread</code></pre>
     <div class="day-head">
       <div><span class="day-label">Day 2 &middot; 4 Dec 2026</span>
       <h2>JS Advanced</h2>
-      <p class="day-focus">Async code, modern syntax and clean error handling.</p></div>
+      <p class="day-focus">Async code, modern syntax and clean error handling.</p>
+      <p class="day-meta"><b>3 topics</b> &middot; ~300 min &middot; 4&ndash;5 hours</p></div>
       <div class="day-progress"><span id="day-2-count">0/3 done</span></div>
     </div>
     <div class="schedule"><h3>Today's schedule — 4-5 hours</h3><div class="sched-row"><span class="sched-name">Morning Theory</span><span class="sched-hrs">1 hr</span><span class="sched-desc">Read the topic, understand the idea + real-life example.</span></div><div class="sched-row"><span class="sched-name">Afternoon Coding</span><span class="sched-hrs">2 hrs</span><span class="sched-desc">Type every code snippet yourself, then do the practice task.</span></div><div class="sched-row"><span class="sched-name">Evening Interview Qs</span><span class="sched-hrs">1 hr</span><span class="sched-desc">Answer all interview questions out loud, without looking.</span></div><div class="sched-row"><span class="sched-name">Night Revision</span><span class="sched-hrs">1 hr</span><span class="sched-desc">Re-do the day's checkboxes, write your own notes, plan tomorrow.</span></div></div>
@@ -273,7 +368,8 @@ const all = [...nums, 5];     // spread</code></pre>
         <label class="check-wrap"><input type="checkbox" class="topic-check" data-id="4" aria-label="Mark topic 4 complete"><span class="checkmark"></span></label>
         <button class="topic-toggle" aria-expanded="false">
           <span class="topic-num">4</span>
-          <span class="topic-title">Promises, Async/Await &amp; Event Loop</span>
+          <span class="topic-main"><span class="topic-title">Promises, Async/Await &amp; Event Loop</span><span class="topic-tagline">JavaScript runs one thing at a time, so slow work (API calls, files) is done in the background with promises.</span></span>
+          <span class="topic-meta">~100 min</span>
           <span class="tag medium">Medium</span>
           <span class="chev">&#9662;</span>
         </button>
@@ -310,7 +406,8 @@ load();</code></pre>
         <label class="check-wrap"><input type="checkbox" class="topic-check" data-id="5" aria-label="Mark topic 5 complete"><span class="checkmark"></span></label>
         <button class="topic-toggle" aria-expanded="false">
           <span class="topic-num">5</span>
-          <span class="topic-title">ES6+ - Spread, Modules, Classes</span>
+          <span class="topic-main"><span class="topic-title">ES6+ - Spread, Modules, Classes</span><span class="topic-tagline">Modern JavaScript added spread/rest to copy and merge data, modules (import/export) to split code into files, and classes as a clean way to write objects with shared behaviour.</span></span>
+          <span class="topic-meta">~100 min</span>
           <span class="tag medium">Medium</span>
           <span class="chev">&#9662;</span>
         </button>
@@ -347,7 +444,8 @@ console.log(u.greet());</code></pre>
         <label class="check-wrap"><input type="checkbox" class="topic-check" data-id="6" aria-label="Mark topic 6 complete"><span class="checkmark"></span></label>
         <button class="topic-toggle" aria-expanded="false">
           <span class="topic-num">6</span>
-          <span class="topic-title">Error Handling &amp; Debugging</span>
+          <span class="topic-main"><span class="topic-title">Error Handling &amp; Debugging</span><span class="topic-tagline">Errors are normal — good code expects them.</span></span>
+          <span class="topic-meta">~100 min</span>
           <span class="tag easy">Easy</span>
           <span class="chev">&#9662;</span>
         </button>
@@ -385,7 +483,8 @@ function divide(a, b) {
     <div class="day-head">
       <div><span class="day-label">Day 3 &middot; 5 Dec 2026</span>
       <h2>TypeScript</h2>
-      <p class="day-focus">Types, generics and strict Node projects.</p></div>
+      <p class="day-focus">Types, generics and strict Node projects.</p>
+      <p class="day-meta"><b>3 topics</b> &middot; ~300 min &middot; 4&ndash;5 hours</p></div>
       <div class="day-progress"><span id="day-3-count">0/3 done</span></div>
     </div>
     <div class="schedule"><h3>Today's schedule — 4-5 hours</h3><div class="sched-row"><span class="sched-name">Morning Theory</span><span class="sched-hrs">1 hr</span><span class="sched-desc">Read the topic, understand the idea + real-life example.</span></div><div class="sched-row"><span class="sched-name">Afternoon Coding</span><span class="sched-hrs">2 hrs</span><span class="sched-desc">Type every code snippet yourself, then do the practice task.</span></div><div class="sched-row"><span class="sched-name">Evening Interview Qs</span><span class="sched-hrs">1 hr</span><span class="sched-desc">Answer all interview questions out loud, without looking.</span></div><div class="sched-row"><span class="sched-name">Night Revision</span><span class="sched-hrs">1 hr</span><span class="sched-desc">Re-do the day's checkboxes, write your own notes, plan tomorrow.</span></div></div>
@@ -396,7 +495,8 @@ function divide(a, b) {
         <label class="check-wrap"><input type="checkbox" class="topic-check" data-id="7" aria-label="Mark topic 7 complete"><span class="checkmark"></span></label>
         <button class="topic-toggle" aria-expanded="false">
           <span class="topic-num">7</span>
-          <span class="topic-title">TypeScript Basics - Types &amp; Interfaces</span>
+          <span class="topic-main"><span class="topic-title">TypeScript Basics - Types &amp; Interfaces</span><span class="topic-tagline">TypeScript is JavaScript with types written down.</span></span>
+          <span class="topic-meta">~100 min</span>
           <span class="tag easy">Easy</span>
           <span class="chev">&#9662;</span>
         </button>
@@ -434,7 +534,8 @@ function greet(u: User): string {
         <label class="check-wrap"><input type="checkbox" class="topic-check" data-id="8" aria-label="Mark topic 8 complete"><span class="checkmark"></span></label>
         <button class="topic-toggle" aria-expanded="false">
           <span class="topic-num">8</span>
-          <span class="topic-title">Generics, Utility Types &amp; Enums</span>
+          <span class="topic-main"><span class="topic-title">Generics, Utility Types &amp; Enums</span><span class="topic-tagline">Generics let you write one function that works with many types while staying type-safe — the type is filled in when you use it.</span></span>
+          <span class="topic-meta">~100 min</span>
           <span class="tag medium">Medium</span>
           <span class="chev">&#9662;</span>
         </button>
@@ -469,7 +570,8 @@ enum Role { ADMIN = &quot;admin&quot;, USER = &quot;user&quot; }</code></pre>
         <label class="check-wrap"><input type="checkbox" class="topic-check" data-id="9" aria-label="Mark topic 9 complete"><span class="checkmark"></span></label>
         <button class="topic-toggle" aria-expanded="false">
           <span class="topic-num">9</span>
-          <span class="topic-title">TypeScript with Node - tsconfig, strict mode</span>
+          <span class="topic-main"><span class="topic-title">TypeScript with Node - tsconfig, strict mode</span><span class="topic-tagline">In a Node project, tsconfig.json is the rulebook for the TypeScript compiler: which files to include, how strict the checks are, and where compiled JavaScript goes.</span></span>
+          <span class="topic-meta">~100 min</span>
           <span class="tag medium">Medium</span>
           <span class="chev">&#9662;</span>
         </button>
@@ -512,7 +614,8 @@ function greet(name: string | null) {
     <div class="day-head">
       <div><span class="day-label">Day 4 &middot; 6 Dec 2026</span>
       <h2>Node.js Core</h2>
-      <p class="day-focus">Runtime, files, streams and events.</p></div>
+      <p class="day-focus">Runtime, files, streams and events.</p>
+      <p class="day-meta"><b>3 topics</b> &middot; ~300 min &middot; 4&ndash;5 hours</p></div>
       <div class="day-progress"><span id="day-4-count">0/3 done</span></div>
     </div>
     <div class="schedule"><h3>Today's schedule — 4-5 hours</h3><div class="sched-row"><span class="sched-name">Morning Theory</span><span class="sched-hrs">1 hr</span><span class="sched-desc">Read the topic, understand the idea + real-life example.</span></div><div class="sched-row"><span class="sched-name">Afternoon Coding</span><span class="sched-hrs">2 hrs</span><span class="sched-desc">Type every code snippet yourself, then do the practice task.</span></div><div class="sched-row"><span class="sched-name">Evening Interview Qs</span><span class="sched-hrs">1 hr</span><span class="sched-desc">Answer all interview questions out loud, without looking.</span></div><div class="sched-row"><span class="sched-name">Night Revision</span><span class="sched-hrs">1 hr</span><span class="sched-desc">Re-do the day's checkboxes, write your own notes, plan tomorrow.</span></div></div>
@@ -523,7 +626,8 @@ function greet(name: string | null) {
         <label class="check-wrap"><input type="checkbox" class="topic-check" data-id="10" aria-label="Mark topic 10 complete"><span class="checkmark"></span></label>
         <button class="topic-toggle" aria-expanded="false">
           <span class="topic-num">10</span>
-          <span class="topic-title">Node.js Runtime, Modules &amp; npm</span>
+          <span class="topic-main"><span class="topic-title">Node.js Runtime, Modules &amp; npm</span><span class="topic-tagline">Node.js runs JavaScript outside the browser, on the server, using Google&#x27;s V8 engine.</span></span>
+          <span class="topic-meta">~100 min</span>
           <span class="tag easy">Easy</span>
           <span class="chev">&#9662;</span>
         </button>
@@ -558,7 +662,8 @@ console.log(__dirname);</code></pre>
         <label class="check-wrap"><input type="checkbox" class="topic-check" data-id="11" aria-label="Mark topic 11 complete"><span class="checkmark"></span></label>
         <button class="topic-toggle" aria-expanded="false">
           <span class="topic-num">11</span>
-          <span class="topic-title">File System, Streams &amp; Buffers</span>
+          <span class="topic-main"><span class="topic-title">File System, Streams &amp; Buffers</span><span class="topic-tagline">The fs module reads and writes files.</span></span>
+          <span class="topic-meta">~100 min</span>
           <span class="tag medium">Medium</span>
           <span class="chev">&#9662;</span>
         </button>
@@ -597,7 +702,8 @@ console.log(buf.toString(&quot;base64&quot;));</code></pre>
         <label class="check-wrap"><input type="checkbox" class="topic-check" data-id="12" aria-label="Mark topic 12 complete"><span class="checkmark"></span></label>
         <button class="topic-toggle" aria-expanded="false">
           <span class="topic-num">12</span>
-          <span class="topic-title">EventEmitter &amp; Child Processes</span>
+          <span class="topic-main"><span class="topic-title">EventEmitter &amp; Child Processes</span><span class="topic-tagline">EventEmitter is Node&#x27;s built-in publish-subscribe system: one part of code emits a named event, other parts listen and react.</span></span>
+          <span class="topic-meta">~100 min</span>
           <span class="tag medium">Medium</span>
           <span class="chev">&#9662;</span>
         </button>
@@ -633,7 +739,8 @@ exec(&quot;ls -la&quot;, (err, out) =&gt; {
     <div class="day-head">
       <div><span class="day-label">Day 5 &middot; 7 Dec 2026</span>
       <h2>Express &amp; APIs</h2>
-      <p class="day-focus">Routes, REST design, validation and logging.</p></div>
+      <p class="day-focus">Routes, REST design, validation and logging.</p>
+      <p class="day-meta"><b>3 topics</b> &middot; ~300 min &middot; 4&ndash;5 hours</p></div>
       <div class="day-progress"><span id="day-5-count">0/3 done</span></div>
     </div>
     <div class="schedule"><h3>Today's schedule — 4-5 hours</h3><div class="sched-row"><span class="sched-name">Morning Theory</span><span class="sched-hrs">1 hr</span><span class="sched-desc">Read the topic, understand the idea + real-life example.</span></div><div class="sched-row"><span class="sched-name">Afternoon Coding</span><span class="sched-hrs">2 hrs</span><span class="sched-desc">Type every code snippet yourself, then do the practice task.</span></div><div class="sched-row"><span class="sched-name">Evening Interview Qs</span><span class="sched-hrs">1 hr</span><span class="sched-desc">Answer all interview questions out loud, without looking.</span></div><div class="sched-row"><span class="sched-name">Night Revision</span><span class="sched-hrs">1 hr</span><span class="sched-desc">Re-do the day's checkboxes, write your own notes, plan tomorrow.</span></div></div>
@@ -644,7 +751,8 @@ exec(&quot;ls -la&quot;, (err, out) =&gt; {
         <label class="check-wrap"><input type="checkbox" class="topic-check" data-id="13" aria-label="Mark topic 13 complete"><span class="checkmark"></span></label>
         <button class="topic-toggle" aria-expanded="false">
           <span class="topic-num">13</span>
-          <span class="topic-title">Express Basics - Routing &amp; Middleware</span>
+          <span class="topic-main"><span class="topic-title">Express Basics - Routing &amp; Middleware</span><span class="topic-tagline">Express is the most-used Node web framework.</span></span>
+          <span class="topic-meta">~100 min</span>
           <span class="tag medium">Medium</span>
           <span class="chev">&#9662;</span>
         </button>
@@ -682,7 +790,8 @@ app.listen(3000, () =&gt; console.log(&quot;Server on 3000&quot;));</code></pre>
         <label class="check-wrap"><input type="checkbox" class="topic-check" data-id="14" aria-label="Mark topic 14 complete"><span class="checkmark"></span></label>
         <button class="topic-toggle" aria-expanded="false">
           <span class="topic-num">14</span>
-          <span class="topic-title">REST API Design &amp; Status Codes</span>
+          <span class="topic-main"><span class="topic-title">REST API Design &amp; Status Codes</span><span class="topic-tagline">REST is a set of rules for APIs: resources are nouns (/users, /orders), HTTP methods are verbs (GET read, POST create, PUT replace, PATCH update, DELETE remove).</span></span>
+          <span class="topic-meta">~100 min</span>
           <span class="tag medium">Medium</span>
           <span class="chev">&#9662;</span>
         </button>
@@ -718,7 +827,8 @@ app.post(&quot;/users&quot;, (req, res) =&gt; {
         <label class="check-wrap"><input type="checkbox" class="topic-check" data-id="15" aria-label="Mark topic 15 complete"><span class="checkmark"></span></label>
         <button class="topic-toggle" aria-expanded="false">
           <span class="topic-num">15</span>
-          <span class="topic-title">Validation, Error Handling &amp; Logging</span>
+          <span class="topic-main"><span class="topic-title">Validation, Error Handling &amp; Logging</span><span class="topic-tagline">Never trust data from the client.</span></span>
+          <span class="topic-meta">~100 min</span>
           <span class="tag medium">Medium</span>
           <span class="chev">&#9662;</span>
         </button>
@@ -761,7 +871,8 @@ app.use((err, req, res, next) =&gt; {
     <div class="day-head">
       <div><span class="day-label">Day 6 &middot; 8 Dec 2026</span>
       <h2>Java Core</h2>
-      <p class="day-focus">OOP, collections and threads — the Java interview base.</p></div>
+      <p class="day-focus">OOP, collections and threads — the Java interview base.</p>
+      <p class="day-meta"><b>3 topics</b> &middot; ~300 min &middot; 4&ndash;5 hours</p></div>
       <div class="day-progress"><span id="day-6-count">0/3 done</span></div>
     </div>
     <div class="schedule"><h3>Today's schedule — 4-5 hours</h3><div class="sched-row"><span class="sched-name">Morning Theory</span><span class="sched-hrs">1 hr</span><span class="sched-desc">Read the topic, understand the idea + real-life example.</span></div><div class="sched-row"><span class="sched-name">Afternoon Coding</span><span class="sched-hrs">2 hrs</span><span class="sched-desc">Type every code snippet yourself, then do the practice task.</span></div><div class="sched-row"><span class="sched-name">Evening Interview Qs</span><span class="sched-hrs">1 hr</span><span class="sched-desc">Answer all interview questions out loud, without looking.</span></div><div class="sched-row"><span class="sched-name">Night Revision</span><span class="sched-hrs">1 hr</span><span class="sched-desc">Re-do the day's checkboxes, write your own notes, plan tomorrow.</span></div></div>
@@ -772,7 +883,8 @@ app.use((err, req, res, next) =&gt; {
         <label class="check-wrap"><input type="checkbox" class="topic-check" data-id="16" aria-label="Mark topic 16 complete"><span class="checkmark"></span></label>
         <button class="topic-toggle" aria-expanded="false">
           <span class="topic-num">16</span>
-          <span class="topic-title">Java Basics - OOP, Classes &amp; Objects</span>
+          <span class="topic-main"><span class="topic-title">Java Basics - OOP, Classes &amp; Objects</span><span class="topic-tagline">Java is a strict, object-oriented language.</span></span>
+          <span class="topic-meta">~100 min</span>
           <span class="tag easy">Easy</span>
           <span class="chev">&#9662;</span>
         </button>
@@ -811,7 +923,8 @@ System.out.println(acc.getBalance()); // 1500.0</code></pre>
         <label class="check-wrap"><input type="checkbox" class="topic-check" data-id="17" aria-label="Mark topic 17 complete"><span class="checkmark"></span></label>
         <button class="topic-toggle" aria-expanded="false">
           <span class="topic-num">17</span>
-          <span class="topic-title">Collections, Generics &amp; Streams</span>
+          <span class="topic-main"><span class="topic-title">Collections, Generics &amp; Streams</span><span class="topic-tagline">Collections are Java&#x27;s ready-made data structures: List keeps order, Set keeps unique items, Map keeps key-value pairs.</span></span>
+          <span class="topic-meta">~100 min</span>
           <span class="tag medium">Medium</span>
           <span class="chev">&#9662;</span>
         </button>
@@ -847,7 +960,8 @@ System.out.println(toppers); // [Asha]</code></pre>
         <label class="check-wrap"><input type="checkbox" class="topic-check" data-id="18" aria-label="Mark topic 18 complete"><span class="checkmark"></span></label>
         <button class="topic-toggle" aria-expanded="false">
           <span class="topic-num">18</span>
-          <span class="topic-title">Multithreading &amp; Concurrency Basics</span>
+          <span class="topic-main"><span class="topic-title">Multithreading &amp; Concurrency Basics</span><span class="topic-tagline">A thread is one line of work inside a program; multithreading runs several lines at the same time on different CPU cores.</span></span>
+          <span class="topic-meta">~100 min</span>
           <span class="tag hard">Hard</span>
           <span class="chev">&#9662;</span>
         </button>
@@ -883,7 +997,8 @@ pool.submit(() -&gt; System.out.println(&quot;task in pool&quot;));</code></pre>
     <div class="day-head">
       <div><span class="day-label">Day 7 &middot; 9 Dec 2026</span>
       <h2>Spring Boot</h2>
-      <p class="day-focus">Annotations, REST + JPA, and security.</p></div>
+      <p class="day-focus">Annotations, REST + JPA, and security.</p>
+      <p class="day-meta"><b>3 topics</b> &middot; ~300 min &middot; 4&ndash;5 hours</p></div>
       <div class="day-progress"><span id="day-7-count">0/3 done</span></div>
     </div>
     <div class="schedule"><h3>Today's schedule — 4-5 hours</h3><div class="sched-row"><span class="sched-name">Morning Theory</span><span class="sched-hrs">1 hr</span><span class="sched-desc">Read the topic, understand the idea + real-life example.</span></div><div class="sched-row"><span class="sched-name">Afternoon Coding</span><span class="sched-hrs">2 hrs</span><span class="sched-desc">Type every code snippet yourself, then do the practice task.</span></div><div class="sched-row"><span class="sched-name">Evening Interview Qs</span><span class="sched-hrs">1 hr</span><span class="sched-desc">Answer all interview questions out loud, without looking.</span></div><div class="sched-row"><span class="sched-name">Night Revision</span><span class="sched-hrs">1 hr</span><span class="sched-desc">Re-do the day's checkboxes, write your own notes, plan tomorrow.</span></div></div>
@@ -894,7 +1009,8 @@ pool.submit(() -&gt; System.out.println(&quot;task in pool&quot;));</code></pre>
         <label class="check-wrap"><input type="checkbox" class="topic-check" data-id="19" aria-label="Mark topic 19 complete"><span class="checkmark"></span></label>
         <button class="topic-toggle" aria-expanded="false">
           <span class="topic-num">19</span>
-          <span class="topic-title">Spring Boot Basics &amp; Annotations</span>
+          <span class="topic-main"><span class="topic-title">Spring Boot Basics &amp; Annotations</span><span class="topic-tagline">Spring Boot is the standard Java backend framework.</span></span>
+          <span class="topic-meta">~100 min</span>
           <span class="tag medium">Medium</span>
           <span class="chev">&#9662;</span>
         </button>
@@ -932,7 +1048,8 @@ class HelloController {
         <label class="check-wrap"><input type="checkbox" class="topic-check" data-id="20" aria-label="Mark topic 20 complete"><span class="checkmark"></span></label>
         <button class="topic-toggle" aria-expanded="false">
           <span class="topic-num">20</span>
-          <span class="topic-title">Spring REST, JPA &amp; Hibernate</span>
+          <span class="topic-main"><span class="topic-title">Spring REST, JPA &amp; Hibernate</span><span class="topic-tagline">Spring MVC turns HTTP requests into method calls (@GetMapping, @PostMapping, @RequestBody).</span></span>
+          <span class="topic-meta">~100 min</span>
           <span class="tag medium">Medium</span>
           <span class="chev">&#9662;</span>
         </button>
@@ -974,7 +1091,8 @@ class UserController {
         <label class="check-wrap"><input type="checkbox" class="topic-check" data-id="21" aria-label="Mark topic 21 complete"><span class="checkmark"></span></label>
         <button class="topic-toggle" aria-expanded="false">
           <span class="topic-num">21</span>
-          <span class="topic-title">Spring Security Basics</span>
+          <span class="topic-main"><span class="topic-title">Spring Security Basics</span><span class="topic-tagline">Spring Security is a filter chain that sits in front of your app: every request passes through it.</span></span>
+          <span class="topic-meta">~100 min</span>
           <span class="tag hard">Hard</span>
           <span class="chev">&#9662;</span>
         </button>
@@ -1015,7 +1133,8 @@ class SecurityConfig {
     <div class="day-head">
       <div><span class="day-label">Day 8 &middot; 10 Dec 2026</span>
       <h2>Databases SQL</h2>
-      <p class="day-focus">Queries, transactions and real Postgres/MySQL use.</p></div>
+      <p class="day-focus">Queries, transactions and real Postgres/MySQL use.</p>
+      <p class="day-meta"><b>3 topics</b> &middot; ~300 min &middot; 4&ndash;5 hours</p></div>
       <div class="day-progress"><span id="day-8-count">0/3 done</span></div>
     </div>
     <div class="schedule"><h3>Today's schedule — 4-5 hours</h3><div class="sched-row"><span class="sched-name">Morning Theory</span><span class="sched-hrs">1 hr</span><span class="sched-desc">Read the topic, understand the idea + real-life example.</span></div><div class="sched-row"><span class="sched-name">Afternoon Coding</span><span class="sched-hrs">2 hrs</span><span class="sched-desc">Type every code snippet yourself, then do the practice task.</span></div><div class="sched-row"><span class="sched-name">Evening Interview Qs</span><span class="sched-hrs">1 hr</span><span class="sched-desc">Answer all interview questions out loud, without looking.</span></div><div class="sched-row"><span class="sched-name">Night Revision</span><span class="sched-hrs">1 hr</span><span class="sched-desc">Re-do the day's checkboxes, write your own notes, plan tomorrow.</span></div></div>
@@ -1026,7 +1145,8 @@ class SecurityConfig {
         <label class="check-wrap"><input type="checkbox" class="topic-check" data-id="22" aria-label="Mark topic 22 complete"><span class="checkmark"></span></label>
         <button class="topic-toggle" aria-expanded="false">
           <span class="topic-num">22</span>
-          <span class="topic-title">SQL Basics - SELECT, JOINs &amp; Indexes</span>
+          <span class="topic-main"><span class="topic-title">SQL Basics - SELECT, JOINs &amp; Indexes</span><span class="topic-tagline">SQL is the language of relational databases.</span></span>
+          <span class="topic-meta">~100 min</span>
           <span class="tag easy">Easy</span>
           <span class="chev">&#9662;</span>
         </button>
@@ -1062,7 +1182,8 @@ CREATE INDEX idx_orders_user ON orders(user_id);
         <label class="check-wrap"><input type="checkbox" class="topic-check" data-id="23" aria-label="Mark topic 23 complete"><span class="checkmark"></span></label>
         <button class="topic-toggle" aria-expanded="false">
           <span class="topic-num">23</span>
-          <span class="topic-title">Normalization, Transactions &amp; ACID</span>
+          <span class="topic-main"><span class="topic-title">Normalization, Transactions &amp; ACID</span><span class="topic-tagline">Normalization organises tables so each fact is stored once — no repeated customer address on every order row.</span></span>
+          <span class="topic-meta">~100 min</span>
           <span class="tag medium">Medium</span>
           <span class="chev">&#9662;</span>
         </button>
@@ -1096,7 +1217,8 @@ COMMIT;   -- if anything fails: ROLLBACK;
         <label class="check-wrap"><input type="checkbox" class="topic-check" data-id="24" aria-label="Mark topic 24 complete"><span class="checkmark"></span></label>
         <button class="topic-toggle" aria-expanded="false">
           <span class="topic-num">24</span>
-          <span class="topic-title">PostgreSQL / MySQL in Practice</span>
+          <span class="topic-main"><span class="topic-title">PostgreSQL / MySQL in Practice</span><span class="topic-tagline">PostgreSQL and MySQL are the two most-used open-source relational databases.</span></span>
+          <span class="topic-meta">~100 min</span>
           <span class="tag medium">Medium</span>
           <span class="chev">&#9662;</span>
         </button>
@@ -1134,7 +1256,8 @@ EXPLAIN ANALYZE SELECT * FROM orders WHERE user_id = 5;</code></pre>
     <div class="day-head">
       <div><span class="day-label">Day 9 &middot; 11 Dec 2026</span>
       <h2>NoSQL &amp; Data Modelling</h2>
-      <p class="day-focus">MongoDB, schema design and Redis caching.</p></div>
+      <p class="day-focus">MongoDB, schema design and Redis caching.</p>
+      <p class="day-meta"><b>3 topics</b> &middot; ~300 min &middot; 4&ndash;5 hours</p></div>
       <div class="day-progress"><span id="day-9-count">0/3 done</span></div>
     </div>
     <div class="schedule"><h3>Today's schedule — 4-5 hours</h3><div class="sched-row"><span class="sched-name">Morning Theory</span><span class="sched-hrs">1 hr</span><span class="sched-desc">Read the topic, understand the idea + real-life example.</span></div><div class="sched-row"><span class="sched-name">Afternoon Coding</span><span class="sched-hrs">2 hrs</span><span class="sched-desc">Type every code snippet yourself, then do the practice task.</span></div><div class="sched-row"><span class="sched-name">Evening Interview Qs</span><span class="sched-hrs">1 hr</span><span class="sched-desc">Answer all interview questions out loud, without looking.</span></div><div class="sched-row"><span class="sched-name">Night Revision</span><span class="sched-hrs">1 hr</span><span class="sched-desc">Re-do the day's checkboxes, write your own notes, plan tomorrow.</span></div></div>
@@ -1145,7 +1268,8 @@ EXPLAIN ANALYZE SELECT * FROM orders WHERE user_id = 5;</code></pre>
         <label class="check-wrap"><input type="checkbox" class="topic-check" data-id="25" aria-label="Mark topic 25 complete"><span class="checkmark"></span></label>
         <button class="topic-toggle" aria-expanded="false">
           <span class="topic-num">25</span>
-          <span class="topic-title">MongoDB - Documents, Aggregation</span>
+          <span class="topic-main"><span class="topic-title">MongoDB - Documents, Aggregation</span><span class="topic-tagline">MongoDB stores data as flexible JSON-like documents grouped in collections — no fixed table columns.</span></span>
+          <span class="topic-meta">~100 min</span>
           <span class="tag medium">Medium</span>
           <span class="chev">&#9662;</span>
         </button>
@@ -1180,7 +1304,8 @@ db.orders.aggregate([
         <label class="check-wrap"><input type="checkbox" class="topic-check" data-id="26" aria-label="Mark topic 26 complete"><span class="checkmark"></span></label>
         <button class="topic-toggle" aria-expanded="false">
           <span class="topic-num">26</span>
-          <span class="topic-title">Data Modelling &amp; Schema Design</span>
+          <span class="topic-main"><span class="topic-title">Data Modelling &amp; Schema Design</span><span class="topic-tagline">Data modelling is deciding what your data looks like before you build: which tables/collections, which fields, which relationships.</span></span>
+          <span class="topic-meta">~100 min</span>
           <span class="tag medium">Medium</span>
           <span class="chev">&#9662;</span>
         </button>
@@ -1216,7 +1341,8 @@ db.orders.aggregate([
         <label class="check-wrap"><input type="checkbox" class="topic-check" data-id="27" aria-label="Mark topic 27 complete"><span class="checkmark"></span></label>
         <button class="topic-toggle" aria-expanded="false">
           <span class="topic-num">27</span>
-          <span class="topic-title">Redis Caching &amp; Sessions</span>
+          <span class="topic-main"><span class="topic-title">Redis Caching &amp; Sessions</span><span class="topic-tagline">Redis is an in-memory store — data lives in RAM, so reads take under a millisecond.</span></span>
+          <span class="topic-meta">~100 min</span>
           <span class="tag medium">Medium</span>
           <span class="chev">&#9662;</span>
         </button>
@@ -1253,7 +1379,8 @@ async function getUser(id) {
     <div class="day-head">
       <div><span class="day-label">Day 10 &middot; 12 Dec 2026</span>
       <h2>Auth &amp; Security</h2>
-      <p class="day-focus">JWT, hashing, CORS, OWASP and rate limiting.</p></div>
+      <p class="day-focus">JWT, hashing, CORS, OWASP and rate limiting.</p>
+      <p class="day-meta"><b>3 topics</b> &middot; ~300 min &middot; 4&ndash;5 hours</p></div>
       <div class="day-progress"><span id="day-10-count">0/3 done</span></div>
     </div>
     <div class="schedule"><h3>Today's schedule — 4-5 hours</h3><div class="sched-row"><span class="sched-name">Morning Theory</span><span class="sched-hrs">1 hr</span><span class="sched-desc">Read the topic, understand the idea + real-life example.</span></div><div class="sched-row"><span class="sched-name">Afternoon Coding</span><span class="sched-hrs">2 hrs</span><span class="sched-desc">Type every code snippet yourself, then do the practice task.</span></div><div class="sched-row"><span class="sched-name">Evening Interview Qs</span><span class="sched-hrs">1 hr</span><span class="sched-desc">Answer all interview questions out loud, without looking.</span></div><div class="sched-row"><span class="sched-name">Night Revision</span><span class="sched-hrs">1 hr</span><span class="sched-desc">Re-do the day's checkboxes, write your own notes, plan tomorrow.</span></div></div>
@@ -1264,7 +1391,8 @@ async function getUser(id) {
         <label class="check-wrap"><input type="checkbox" class="topic-check" data-id="28" aria-label="Mark topic 28 complete"><span class="checkmark"></span></label>
         <button class="topic-toggle" aria-expanded="false">
           <span class="topic-num">28</span>
-          <span class="topic-title">JWT, OAuth2 &amp; Sessions</span>
+          <span class="topic-main"><span class="topic-title">JWT, OAuth2 &amp; Sessions</span><span class="topic-tagline">A JWT is a signed token the server gives after login — the client sends it with every request, and the server verifies the signature without asking the database.</span></span>
+          <span class="topic-meta">~100 min</span>
           <span class="tag medium">Medium</span>
           <span class="chev">&#9662;</span>
         </button>
@@ -1301,7 +1429,8 @@ console.log(payload.userId); // 7
         <label class="check-wrap"><input type="checkbox" class="topic-check" data-id="29" aria-label="Mark topic 29 complete"><span class="checkmark"></span></label>
         <button class="topic-toggle" aria-expanded="false">
           <span class="topic-num">29</span>
-          <span class="topic-title">Password Hashing, CORS &amp; OWASP Top 10</span>
+          <span class="topic-main"><span class="topic-title">Password Hashing, CORS &amp; OWASP Top 10</span><span class="topic-tagline">Never store plain passwords — hash them with bcrypt, which is slow on purpose so attackers cannot guess millions per second.</span></span>
+          <span class="topic-meta">~100 min</span>
           <span class="tag hard">Hard</span>
           <span class="chev">&#9662;</span>
         </button>
@@ -1337,7 +1466,8 @@ app.use(cors({ origin: &quot;https://myapp.com&quot;, credentials: true }));
         <label class="check-wrap"><input type="checkbox" class="topic-check" data-id="30" aria-label="Mark topic 30 complete"><span class="checkmark"></span></label>
         <button class="topic-toggle" aria-expanded="false">
           <span class="topic-num">30</span>
-          <span class="topic-title">Rate Limiting &amp; API Security</span>
+          <span class="topic-main"><span class="topic-title">Rate Limiting &amp; API Security</span><span class="topic-tagline">Rate limiting caps how many requests one user or IP can make in a time window (for example 100 requests per 15 minutes) — it stops brute-force logins and abuse.</span></span>
+          <span class="topic-meta">~100 min</span>
           <span class="tag medium">Medium</span>
           <span class="chev">&#9662;</span>
         </button>
@@ -1374,7 +1504,8 @@ app.use(helmet());</code></pre>
     <div class="day-head">
       <div><span class="day-label">Day 11 &middot; 13 Dec 2026</span>
       <h2>Advanced Backend</h2>
-      <p class="day-focus">Queues, WebSockets and microservices.</p></div>
+      <p class="day-focus">Queues, WebSockets and microservices.</p>
+      <p class="day-meta"><b>3 topics</b> &middot; ~300 min &middot; 4&ndash;5 hours</p></div>
       <div class="day-progress"><span id="day-11-count">0/3 done</span></div>
     </div>
     <div class="schedule"><h3>Today's schedule — 4-5 hours</h3><div class="sched-row"><span class="sched-name">Morning Theory</span><span class="sched-hrs">1 hr</span><span class="sched-desc">Read the topic, understand the idea + real-life example.</span></div><div class="sched-row"><span class="sched-name">Afternoon Coding</span><span class="sched-hrs">2 hrs</span><span class="sched-desc">Type every code snippet yourself, then do the practice task.</span></div><div class="sched-row"><span class="sched-name">Evening Interview Qs</span><span class="sched-hrs">1 hr</span><span class="sched-desc">Answer all interview questions out loud, without looking.</span></div><div class="sched-row"><span class="sched-name">Night Revision</span><span class="sched-hrs">1 hr</span><span class="sched-desc">Re-do the day's checkboxes, write your own notes, plan tomorrow.</span></div></div>
@@ -1385,7 +1516,8 @@ app.use(helmet());</code></pre>
         <label class="check-wrap"><input type="checkbox" class="topic-check" data-id="31" aria-label="Mark topic 31 complete"><span class="checkmark"></span></label>
         <button class="topic-toggle" aria-expanded="false">
           <span class="topic-num">31</span>
-          <span class="topic-title">Queues - RabbitMQ / BullMQ Basics</span>
+          <span class="topic-main"><span class="topic-title">Queues - RabbitMQ / BullMQ Basics</span><span class="topic-tagline">A queue holds jobs to be done later: the API puts a job in the queue and replies instantly, while worker processes pick jobs up one by one.</span></span>
+          <span class="topic-meta">~100 min</span>
           <span class="tag hard">Hard</span>
           <span class="chev">&#9662;</span>
         </button>
@@ -1422,7 +1554,8 @@ new Worker(&quot;emails&quot;, async (job) =&gt; {
         <label class="check-wrap"><input type="checkbox" class="topic-check" data-id="32" aria-label="Mark topic 32 complete"><span class="checkmark"></span></label>
         <button class="topic-toggle" aria-expanded="false">
           <span class="topic-num">32</span>
-          <span class="topic-title">WebSockets &amp; Real-time</span>
+          <span class="topic-main"><span class="topic-title">WebSockets &amp; Real-time</span><span class="topic-tagline">HTTP is one question, one answer — the client must ask again for updates.</span></span>
+          <span class="topic-meta">~100 min</span>
           <span class="tag medium">Medium</span>
           <span class="chev">&#9662;</span>
         </button>
@@ -1460,7 +1593,8 @@ io.on(&quot;connection&quot;, (socket) =&gt; {
         <label class="check-wrap"><input type="checkbox" class="topic-check" data-id="33" aria-label="Mark topic 33 complete"><span class="checkmark"></span></label>
         <button class="topic-toggle" aria-expanded="false">
           <span class="topic-num">33</span>
-          <span class="topic-title">Microservices Basics &amp; API Gateway</span>
+          <span class="topic-main"><span class="topic-title">Microservices Basics &amp; API Gateway</span><span class="topic-tagline">A monolith is one big app doing everything.</span></span>
+          <span class="topic-meta">~100 min</span>
           <span class="tag hard">Hard</span>
           <span class="chev">&#9662;</span>
         </button>
@@ -1493,7 +1627,8 @@ app.use(&quot;/orders&quot;, createProxyMiddleware({ target: &quot;http://orders
     <div class="day-head">
       <div><span class="day-label">Day 12 &middot; 14 Dec 2026</span>
       <h2>Testing &amp; Performance</h2>
-      <p class="day-focus">Jest/JUnit, profiling, scaling and patterns.</p></div>
+      <p class="day-focus">Jest/JUnit, profiling, scaling and patterns.</p>
+      <p class="day-meta"><b>3 topics</b> &middot; ~300 min &middot; 4&ndash;5 hours</p></div>
       <div class="day-progress"><span id="day-12-count">0/3 done</span></div>
     </div>
     <div class="schedule"><h3>Today's schedule — 4-5 hours</h3><div class="sched-row"><span class="sched-name">Morning Theory</span><span class="sched-hrs">1 hr</span><span class="sched-desc">Read the topic, understand the idea + real-life example.</span></div><div class="sched-row"><span class="sched-name">Afternoon Coding</span><span class="sched-hrs">2 hrs</span><span class="sched-desc">Type every code snippet yourself, then do the practice task.</span></div><div class="sched-row"><span class="sched-name">Evening Interview Qs</span><span class="sched-hrs">1 hr</span><span class="sched-desc">Answer all interview questions out loud, without looking.</span></div><div class="sched-row"><span class="sched-name">Night Revision</span><span class="sched-hrs">1 hr</span><span class="sched-desc">Re-do the day's checkboxes, write your own notes, plan tomorrow.</span></div></div>
@@ -1504,7 +1639,8 @@ app.use(&quot;/orders&quot;, createProxyMiddleware({ target: &quot;http://orders
         <label class="check-wrap"><input type="checkbox" class="topic-check" data-id="34" aria-label="Mark topic 34 complete"><span class="checkmark"></span></label>
         <button class="topic-toggle" aria-expanded="false">
           <span class="topic-num">34</span>
-          <span class="topic-title">Unit &amp; Integration Testing (Jest / JUnit)</span>
+          <span class="topic-main"><span class="topic-title">Unit &amp; Integration Testing (Jest / JUnit)</span><span class="topic-tagline">Unit tests check one small function in isolation; integration tests check several parts working together (API + database).</span></span>
+          <span class="topic-meta">~100 min</span>
           <span class="tag medium">Medium</span>
           <span class="chev">&#9662;</span>
         </button>
@@ -1544,7 +1680,8 @@ test(&quot;adds negative numbers&quot;, () =&gt; {
         <label class="check-wrap"><input type="checkbox" class="topic-check" data-id="35" aria-label="Mark topic 35 complete"><span class="checkmark"></span></label>
         <button class="topic-toggle" aria-expanded="false">
           <span class="topic-num">35</span>
-          <span class="topic-title">Performance, Profiling &amp; Scaling</span>
+          <span class="topic-main"><span class="topic-title">Performance, Profiling &amp; Scaling</span><span class="topic-tagline">Performance work starts with measuring, not guessing: profile to find the slow part (slow query? too many queries? blocking code?).</span></span>
+          <span class="topic-meta">~100 min</span>
           <span class="tag hard">Hard</span>
           <span class="chev">&#9662;</span>
         </button>
@@ -1583,7 +1720,8 @@ app.get(&quot;/users&quot;, async (req, res) =&gt; {
         <label class="check-wrap"><input type="checkbox" class="topic-check" data-id="36" aria-label="Mark topic 36 complete"><span class="checkmark"></span></label>
         <button class="topic-toggle" aria-expanded="false">
           <span class="topic-num">36</span>
-          <span class="topic-title">Design Patterns for Backend</span>
+          <span class="topic-main"><span class="topic-title">Design Patterns for Backend</span><span class="topic-tagline">Design patterns are proven solutions to repeated problems.</span></span>
+          <span class="topic-meta">~100 min</span>
           <span class="tag hard">Hard</span>
           <span class="chev">&#9662;</span>
         </button>
@@ -1626,7 +1764,8 @@ function notifier(type) {
     <div class="day-head">
       <div><span class="day-label">Day 13 &middot; 15 Dec 2026</span>
       <h2>DevOps &amp; Deployment</h2>
-      <p class="day-focus">Docker, CI/CD, Nginx, logging and monitoring.</p></div>
+      <p class="day-focus">Docker, CI/CD, Nginx, logging and monitoring.</p>
+      <p class="day-meta"><b>3 topics</b> &middot; ~300 min &middot; 4&ndash;5 hours</p></div>
       <div class="day-progress"><span id="day-13-count">0/3 done</span></div>
     </div>
     <div class="schedule"><h3>Today's schedule — 4-5 hours</h3><div class="sched-row"><span class="sched-name">Morning Theory</span><span class="sched-hrs">1 hr</span><span class="sched-desc">Read the topic, understand the idea + real-life example.</span></div><div class="sched-row"><span class="sched-name">Afternoon Coding</span><span class="sched-hrs">2 hrs</span><span class="sched-desc">Type every code snippet yourself, then do the practice task.</span></div><div class="sched-row"><span class="sched-name">Evening Interview Qs</span><span class="sched-hrs">1 hr</span><span class="sched-desc">Answer all interview questions out loud, without looking.</span></div><div class="sched-row"><span class="sched-name">Night Revision</span><span class="sched-hrs">1 hr</span><span class="sched-desc">Re-do the day's checkboxes, write your own notes, plan tomorrow.</span></div></div>
@@ -1637,7 +1776,8 @@ function notifier(type) {
         <label class="check-wrap"><input type="checkbox" class="topic-check" data-id="37" aria-label="Mark topic 37 complete"><span class="checkmark"></span></label>
         <button class="topic-toggle" aria-expanded="false">
           <span class="topic-num">37</span>
-          <span class="topic-title">Docker &amp; Docker Compose</span>
+          <span class="topic-main"><span class="topic-title">Docker &amp; Docker Compose</span><span class="topic-tagline">Docker packages your app with everything it needs (Node version, libraries, settings) into a container — a light, portable box that runs the same on your laptop and on the server.</span></span>
+          <span class="topic-meta">~100 min</span>
           <span class="tag medium">Medium</span>
           <span class="chev">&#9662;</span>
         </button>
@@ -1677,7 +1817,8 @@ CMD [&quot;node&quot;, &quot;index.js&quot;]
         <label class="check-wrap"><input type="checkbox" class="topic-check" data-id="38" aria-label="Mark topic 38 complete"><span class="checkmark"></span></label>
         <button class="topic-toggle" aria-expanded="false">
           <span class="topic-num">38</span>
-          <span class="topic-title">CI/CD, GitHub Actions &amp; Env Config</span>
+          <span class="topic-main"><span class="topic-title">CI/CD, GitHub Actions &amp; Env Config</span><span class="topic-tagline">CI/CD automates the boring, error-prone steps: every push runs tests (CI), and if they pass, the code deploys automatically (CD).</span></span>
+          <span class="topic-meta">~100 min</span>
           <span class="tag medium">Medium</span>
           <span class="chev">&#9662;</span>
         </button>
@@ -1718,7 +1859,8 @@ jobs:
         <label class="check-wrap"><input type="checkbox" class="topic-check" data-id="39" aria-label="Mark topic 39 complete"><span class="checkmark"></span></label>
         <button class="topic-toggle" aria-expanded="false">
           <span class="topic-num">39</span>
-          <span class="topic-title">Nginx, Logging &amp; Monitoring</span>
+          <span class="topic-main"><span class="topic-title">Nginx, Logging &amp; Monitoring</span><span class="topic-tagline">Nginx sits in front of your app as a reverse proxy: it takes requests from the internet, serves static files fast, and forwards API calls to your Node/Java app (which stays hidden).</span></span>
+          <span class="topic-meta">~100 min</span>
           <span class="tag medium">Medium</span>
           <span class="chev">&#9662;</span>
         </button>
@@ -1759,7 +1901,8 @@ server {
     <div class="day-head">
       <div><span class="day-label">Day 14 &middot; 16 Dec 2026</span>
       <h2>System Design &amp; Interview</h2>
-      <p class="day-focus">Load balancers, caching, design problems and mock interview.</p></div>
+      <p class="day-focus">Load balancers, caching, design problems and mock interview.</p>
+      <p class="day-meta"><b>5 topics</b> &middot; ~300 min &middot; 4&ndash;5 hours</p></div>
       <div class="day-progress"><span id="day-14-count">0/5 done</span></div>
     </div>
     <div class="schedule"><h3>Today's schedule — 4-5 hours</h3><div class="sched-row"><span class="sched-name">Morning Theory</span><span class="sched-hrs">1 hr</span><span class="sched-desc">Read the topic, understand the idea + real-life example.</span></div><div class="sched-row"><span class="sched-name">Afternoon Coding</span><span class="sched-hrs">2 hrs</span><span class="sched-desc">Type every code snippet yourself, then do the practice task.</span></div><div class="sched-row"><span class="sched-name">Evening Interview Qs</span><span class="sched-hrs">1 hr</span><span class="sched-desc">Answer all interview questions out loud, without looking.</span></div><div class="sched-row"><span class="sched-name">Night Revision</span><span class="sched-hrs">1 hr</span><span class="sched-desc">Re-do the day's checkboxes, write your own notes, plan tomorrow.</span></div></div>
@@ -1770,7 +1913,8 @@ server {
         <label class="check-wrap"><input type="checkbox" class="topic-check" data-id="40" aria-label="Mark topic 40 complete"><span class="checkmark"></span></label>
         <button class="topic-toggle" aria-expanded="false">
           <span class="topic-num">40</span>
-          <span class="topic-title">System Design Basics - Load Balancer, CDN</span>
+          <span class="topic-main"><span class="topic-title">System Design Basics - Load Balancer, CDN</span><span class="topic-tagline">System design is planning how an app handles real traffic.</span></span>
+          <span class="topic-meta">~60 min</span>
           <span class="tag hard">Hard</span>
           <span class="chev">&#9662;</span>
         </button>
@@ -1805,7 +1949,8 @@ server {
         <label class="check-wrap"><input type="checkbox" class="topic-check" data-id="41" aria-label="Mark topic 41 complete"><span class="checkmark"></span></label>
         <button class="topic-toggle" aria-expanded="false">
           <span class="topic-num">41</span>
-          <span class="topic-title">Caching Strategies &amp; Database Scaling</span>
+          <span class="topic-main"><span class="topic-title">Caching Strategies &amp; Database Scaling</span><span class="topic-tagline">Caching strategies decide where data lives and when it expires: cache-aside (app checks cache, falls back to DB), write-through (write to cache and DB together), and TTL expiry so old data disappears.</span></span>
+          <span class="topic-meta">~60 min</span>
           <span class="tag hard">Hard</span>
           <span class="chev">&#9662;</span>
         </button>
@@ -1843,7 +1988,8 @@ await redis.set(&quot;products:all&quot;, JSON.stringify(rows), { EX: 60 });
         <label class="check-wrap"><input type="checkbox" class="topic-check" data-id="42" aria-label="Mark topic 42 complete"><span class="checkmark"></span></label>
         <button class="topic-toggle" aria-expanded="false">
           <span class="topic-num">42</span>
-          <span class="topic-title">Designing URL Shortener / Chat App</span>
+          <span class="topic-main"><span class="topic-title">Designing URL Shortener / Chat App</span><span class="topic-tagline">Interviewers ask you to design a real system in 30-45 minutes.</span></span>
+          <span class="topic-meta">~60 min</span>
           <span class="tag hard">Hard</span>
           <span class="chev">&#9662;</span>
         </button>
@@ -1880,7 +2026,8 @@ await redis.set(&quot;products:all&quot;, JSON.stringify(rows), { EX: 60 });
         <label class="check-wrap"><input type="checkbox" class="topic-check" data-id="43" aria-label="Mark topic 43 complete"><span class="checkmark"></span></label>
         <button class="topic-toggle" aria-expanded="false">
           <span class="topic-num">43</span>
-          <span class="topic-title">HR + Technical Interview Prep</span>
+          <span class="topic-main"><span class="topic-title">HR + Technical Interview Prep</span><span class="topic-tagline">Technical interviews test what you can build and explain; HR rounds test who you are.</span></span>
+          <span class="topic-meta">~60 min</span>
           <span class="tag easy">Easy</span>
           <span class="chev">&#9662;</span>
         </button>
@@ -1916,7 +2063,8 @@ await redis.set(&quot;products:all&quot;, JSON.stringify(rows), { EX: 60 });
         <label class="check-wrap"><input type="checkbox" class="topic-check" data-id="44" aria-label="Mark topic 44 complete"><span class="checkmark"></span></label>
         <button class="topic-toggle" aria-expanded="false">
           <span class="topic-num">44</span>
-          <span class="topic-title">Mock Interview &amp; Final Revision Plan</span>
+          <span class="topic-main"><span class="topic-title">Mock Interview &amp; Final Revision Plan</span><span class="topic-tagline">The last day is for proof, not new learning.</span></span>
+          <span class="topic-meta">~60 min</span>
           <span class="tag easy">Easy</span>
           <span class="chev">&#9662;</span>
         </button>
@@ -1948,20 +2096,25 @@ await redis.set(&quot;products:all&quot;, JSON.stringify(rows), { EX: 60 });
       </div>
     </article></div>
   </section>
+    <div class="more-topics" id="more-topics"><h3>More topics in this day</h3><div class="chips" id="more-chips"></div></div>
   </main>
 </div>
 <footer>Backend Revision Platform &middot; Built for Vishal &middot; 3 Dec – 16 Dec 2026 &middot; 44 topics &middot; Next: frontend, then AI — after backend is solid.</footer>
 <script>
 const KEY='brp-progress-v1';
 const boxes=[...document.querySelectorAll('.topic-check')];
+const topics=[...document.querySelectorAll('.topic')];
 function load(){try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){return[]}}
 function save(v){localStorage.setItem(KEY,JSON.stringify(v))}
 let done=new Set(load());
+let currentTopic=null, currentDay=1;
 function render(){
   boxes.forEach(b=>{
     const on=done.has(+b.dataset.id);
     b.checked=on;
     b.closest('.topic').classList.toggle('done',on);
+    const nav=document.querySelector('.nav-topic[data-id="'+b.dataset.id+'"]');
+    if(nav) nav.classList.toggle('done',on);
   });
   const pct=Math.round(done.size/44*100);
   document.getElementById('bar').style.width=pct+'%';
@@ -1972,6 +2125,8 @@ function render(){
     const c=dayBoxes.filter(b=>b.checked).length;
     const el=document.getElementById('day-'+d+'-count');
     if(el) el.textContent=c+'/'+dayBoxes.length+' done';
+    const navEl=document.getElementById('nav-day-'+d+'-count');
+    if(navEl) navEl.textContent=c+'/'+dayBoxes.length;
   }
 }
 boxes.forEach(b=>b.addEventListener('change',()=>{
@@ -1982,23 +2137,119 @@ boxes.forEach(b=>b.addEventListener('change',()=>{
 document.getElementById('reset').addEventListener('click',()=>{
   if(confirm('Reset all progress?')){done=new Set();save([]);render();}
 });
-document.querySelectorAll('.topic-toggle').forEach(btn=>btn.addEventListener('click',()=>{
-  const t=btn.closest('.topic'), body=t.querySelector('.topic-body');
-  const open=t.classList.toggle('open');
-  body.hidden=!open; btn.setAttribute('aria-expanded',open);
+function topicTitle(n){
+  const t=document.getElementById('topic-'+n);
+  return t?t.querySelector('.topic-title').textContent:'';
+}
+function topicDay(n){
+  const t=document.getElementById('topic-'+n);
+  return t?+t.closest('.day').dataset.day:1;
+}
+function showDay(d, push){
+  if(currentTopic) restoreTopic(currentTopic);
+  currentDay=d; currentTopic=null;
+  document.body.classList.remove('single-mode');
+  document.body.classList.add('day-mode');
+  document.body.classList.remove('nav-open');
+  document.querySelectorAll('.day').forEach(s=>s.classList.toggle('active-day',+s.dataset.day===d));
+  document.querySelectorAll('.day-group').forEach(g=>{
+    const gd=+g.dataset.day;
+    g.classList.toggle('open',gd===d);
+    g.querySelector('.day-btn').classList.toggle('active',gd===d);
+  });
+  document.querySelectorAll('.nav-topic').forEach(b=>b.classList.remove('active'));
+  document.getElementById('no-results').style.display='none';
+  if(push!==false && location.hash!=='#day-'+d) history.replaceState(null,'','#day-'+d);
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function openTopic(n, push){
+  const t=document.getElementById('topic-'+n);
+  if(!t) return;
+  if(currentTopic) restoreTopic(currentTopic);
+  currentTopic=n; currentDay=topicDay(n);
+  document.body.classList.add('single-mode');
+  document.body.classList.remove('day-mode');
+  document.body.classList.remove('nav-open');
+  document.querySelectorAll('.day').forEach(s=>s.classList.toggle('active-day',+s.dataset.day===currentDay));
+  document.querySelectorAll('.day-group').forEach(g=>{
+    const gd=+g.dataset.day;
+    g.classList.toggle('open',gd===currentDay);
+    g.querySelector('.day-btn').classList.toggle('active',gd===currentDay);
+  });
+  topics.forEach(x=>x.classList.remove('active-topic','open'));
+  t.classList.add('active-topic','open');
+  const body=t.querySelector('.topic-body'); body.hidden=false;
+  t.querySelector('.topic-toggle').setAttribute('aria-expanded','true');
+  document.querySelectorAll('.nav-topic').forEach(b=>b.classList.toggle('active',+b.dataset.id===n));
+  document.getElementById('tb-crumb').textContent='Day '+currentDay+' · '+document.querySelector('#day-'+currentDay+' .day-head h2').textContent;
+  document.getElementById('tb-title').textContent=n+'. '+topicTitle(n);
+  document.getElementById('tb-pos').textContent='Topic '+n+' of 44';
+  document.getElementById('tb-prev').disabled=n<=1;
+  document.getElementById('tb-next').disabled=n>=44;
+  document.getElementById('tb-back').textContent='← All topics — Day '+currentDay;
+  const strip=document.getElementById('more-chips');
+  strip.innerHTML='';
+  topics.filter(x=>+x.closest('.day').dataset.day===currentDay).forEach(x=>{
+    const id=+x.querySelector('.topic-check').dataset.id;
+    const b=document.createElement('button');
+    b.className='chip-btn'+(id===n?' active':'');
+    b.textContent=id+'. '+x.querySelector('.topic-title').textContent;
+    b.addEventListener('click',()=>openTopic(id));
+    strip.appendChild(b);
+  });
+  document.getElementById('no-results').style.display='none';
+  if(push!==false && location.hash!=='#topic-'+n) history.replaceState(null,'','#topic-'+n);
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function restoreTopic(n){
+  const t=document.getElementById('topic-'+n);
+  if(!t) return;
+  t.classList.remove('active-topic','open');
+  t.querySelector('.topic-body').hidden=true;
+  t.querySelector('.topic-toggle').setAttribute('aria-expanded','false');
+}
+document.querySelectorAll('.day-btn').forEach(btn=>btn.addEventListener('click',()=>{
+  showDay(+btn.closest('.day-group').dataset.day);
 }));
+document.querySelectorAll('.nav-topic').forEach(btn=>btn.addEventListener('click',()=>{
+  openTopic(+btn.dataset.id);
+}));
+document.querySelectorAll('.topic-toggle').forEach(btn=>btn.addEventListener('click',()=>{
+  const t=btn.closest('.topic');
+  openTopic(+t.querySelector('.topic-check').dataset.id);
+}));
+document.getElementById('tb-back').addEventListener('click',()=>showDay(currentDay));
+document.getElementById('tb-prev').addEventListener('click',()=>{if(currentTopic>1)openTopic(currentTopic-1)});
+document.getElementById('tb-next').addEventListener('click',()=>{if(currentTopic<44)openTopic(currentTopic+1)});
+document.getElementById('menu-btn').addEventListener('click',()=>document.body.classList.toggle('nav-open'));
+document.getElementById('overlay').addEventListener('click',()=>document.body.classList.remove('nav-open'));
 const search=document.getElementById('search');
 search.addEventListener('input',()=>{
   const q=search.value.trim().toLowerCase(); let visible=0;
+  document.querySelectorAll('.nav-topic').forEach(b=>{
+    const hit=!q||b.dataset.title.includes(q);
+    b.style.display=hit?'':'none'; if(hit)visible++;
+  });
+  document.querySelectorAll('.day-group').forEach(g=>{
+    const any=[...g.querySelectorAll('.nav-topic')].some(b=>b.style.display!=='none');
+    g.style.display=any?'':'none';
+    if(q&&any) g.classList.add('open');
+  });
   document.querySelectorAll('.topic').forEach(t=>{
     const hit=!q||t.dataset.title.includes(q);
-    t.style.display=hit?'':'none'; if(hit)visible++;
+    t.style.display=hit?'':'none';
   });
-  document.querySelectorAll('.day').forEach(d=>{
-    const any=[...d.querySelectorAll('.topic')].some(t=>t.style.display!=='none');
-    d.style.display=any?'':'none';
-  });
-  document.getElementById('no-results').style.display=visible?'none':'block';
+  document.getElementById('no-results').style.display=(q&&!visible)?'block':'none';
+  if(q&&visible===1){
+    const only=document.querySelector('.nav-topic:not([style*="none"])');
+    if(only) openTopic(+only.dataset.id,false);
+  }
+});
+search.addEventListener('keydown',e=>{
+  if(e.key==='Enter'){
+    const first=[...document.querySelectorAll('.nav-topic')].find(b=>b.style.display!=='none');
+    if(first) openTopic(+first.dataset.id);
+  }
 });
 function countdown(){
   const end=new Date('2026-12-31T23:59:59+05:30').getTime();
@@ -2011,6 +2262,12 @@ function countdown(){
 }
 countdown(); setInterval(countdown,1000);
 render();
+(function(){
+  const m=location.hash.match(/#topic-(\d+)/);
+  if(m&&+m[1]>=1&&+m[1]<=44){openTopic(+m[1],false);return;}
+  const dm=location.hash.match(/#day-(\d+)/);
+  showDay(dm&&+dm[1]>=1&&+dm[1]<=14?+dm[1]:1,false);
+})();
 </script>
 </body>
 </html>
