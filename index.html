@@ -18,10 +18,6 @@ header{position:sticky;top:0;z-index:40;background:var(--ink);color:#fff;padding
 header h1{font-size:21px;letter-spacing:-.5px;line-height:1.2}
 header h1 span{color:var(--orange)}
 header p.sub{color:#c7d2de;margin-top:2px;font-size:13px}
-.countdown{display:flex;gap:8px;flex-wrap:wrap}
-.cd{background:#12294a;border:1px solid #24405f;border-radius:10px;padding:6px 12px;text-align:center;min-width:66px}
-.cd b{display:block;font-size:19px;color:var(--orange);line-height:1.15}
-.cd span{font-size:10px;color:#9fb0c3;text-transform:uppercase;letter-spacing:.5px}
 .menu-btn{display:none;background:#12294a;border:1px solid #24405f;color:#fff;border-radius:10px;padding:8px 12px;font-size:16px;cursor:pointer}
 .overlay{display:none;position:fixed;inset:0;background:rgba(10,28,48,.45);z-index:45}
 /* Layout: sticky left sidebar + centred single-column main */
@@ -164,9 +160,6 @@ body.day-mode .more-topics{display:none}
   .menu-btn{display:block}
   header h1{font-size:19px}
   header p.sub{font-size:12px}
-  .countdown{width:100%}
-  .cd{min-width:60px;padding:5px 8px;flex:1}
-  .cd b{font-size:17px}
   aside{position:fixed;top:0;left:0;bottom:0;width:min(320px,86vw);max-height:none;z-index:50;background:var(--bg);padding:14px;overflow-y:auto;transform:translateX(-105%);transition:transform .25s;box-shadow:4px 0 24px rgba(10,28,48,.2)}
   body.nav-open aside{transform:translateX(0)}
   body.nav-open .overlay{display:block}
@@ -191,13 +184,6 @@ body.day-mode .more-topics{display:none}
     <div class="brand">
       <h1>Backend Revision <span>Platform</span></h1>
       <p class="sub">Backend only &middot; 14 days &middot; 44 topics &middot; Java + TypeScript + Node.js</p>
-    </div>
-    <div class="countdown" aria-label="Countdown to 31 December 2026">
-      <div class="cd"><b id="cd-d">0</b><span>Days</span></div>
-      <div class="cd"><b id="cd-h">00</b><span>Hours</span></div>
-      <div class="cd"><b id="cd-m">00</b><span>Minutes</span></div>
-      <div class="cd"><b id="cd-s">00</b><span>Seconds</span></div>
-      <div class="cd"><b>31 Dec</b><span>2026 target</span></div>
     </div>
   </div>
 </header>
@@ -2251,16 +2237,6 @@ search.addEventListener('keydown',e=>{
     if(first) openTopic(+first.dataset.id);
   }
 });
-function countdown(){
-  const end=new Date('2026-12-31T23:59:59+05:30').getTime();
-  const diff=Math.max(0,end-Date.now());
-  const d=Math.floor(diff/864e5), h=Math.floor(diff/36e5)%24, m=Math.floor(diff/6e4)%60, s=Math.floor(diff/1e3)%60;
-  document.getElementById('cd-d').textContent=d;
-  document.getElementById('cd-h').textContent=String(h).padStart(2,'0');
-  document.getElementById('cd-m').textContent=String(m).padStart(2,'0');
-  document.getElementById('cd-s').textContent=String(s).padStart(2,'0');
-}
-countdown(); setInterval(countdown,1000);
 render();
 (function(){
   const m=location.hash.match(/#topic-(\d+)/);
